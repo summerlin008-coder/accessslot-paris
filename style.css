@@ -45,3 +45,4 @@ dialog a,dialog p,dialog strong{overflow-wrap:anywhere}dl{display:grid;grid-temp
 
 .steps{padding:0 0 0 24px}.steps li{padding:6px 0 6px 5px}.steps li::marker{color:var(--green);font-weight:bold}.alternative{border-color:#e6c5af;margin-top:6px;padding:0}.alternative summary{font-weight:600;padding:10px 0}.alternative button{margin-top:12px}.alternative p{margin-top:4px}.chart{position:relative}
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:enter .16s ease-out}@keyframes enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+.jump.none{color:var(--red);background:#fbecdf;border-color:#d9bfae}

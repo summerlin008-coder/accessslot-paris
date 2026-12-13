@@ -27,7 +27,7 @@ function why(s,r=outcome(s)){
   return r.reasons.map(x=>(zh&&text[x.code])||x.message).join(' · ');
 }
 function field(id,en,cn,type='number',attrs=''){
-  return `<label>${t(en,cn)}<input type="${type}" id="${id}" value="${p[id]??''}" required ${attrs}></label>`;
+  return `<label>${t(en,cn)}<input type="${type}" id="${id}" value="${Number.isNaN(p[id])?'':p[id]??''}" required ${attrs}></label>`;
 }
 function controls(){
   return `<div class="spread"><h2>${t('Your evening','你的晚间安排')}</h2><button class="text" id="reset">${t('Reset','重置')}</button></div>
@@ -95,7 +95,7 @@ function decision(){
     const issue=status.get(failed.eventId);
     return `<div class="verdict none"><h3>${t('City check needs attention','市政资料待复核')} · ${failed.venue}</h3><p>${esc(issue.message)}</p>
     <p class="fine">${t('Saving is paused for this listing. Other libraries can still be reviewed in Details.','此活动暂停保存。其他图书馆仍可通过详情核对。')}</p>
-    <button data-detail="${failed.id}">${t('Review & retry','查看并重试')}</button></div>`;
+    <button data-detail="${issue.slotId}">${t('Review & retry','查看并重试')}</button></div>`;
   }
   if(plan){
     const s=lookup(plan.id), valid=outcome(s).eligible;
@@ -121,6 +121,7 @@ function update(){
     ${sessions.slice(0,2).map(line).join('')}
     <details id="more" ${expanded?'open':''}><summary>${t('Three more libraries','另外三家图书馆')} · ${sessions.slice(2).filter(s=>outcome(s).eligible).length} ${t('matched','场符合')}</summary>${sessions.slice(2).map(line).join('')}</details>`;
   $('#announce').textContent=$('.verdict').innerText;
+  $('#jump').classList.toggle('none',$('.verdict').classList.contains('none'));
   $('#jump').textContent=$('.verdict h3').textContent+' ↓';
 }
 render();
@@ -181,7 +182,7 @@ async function checkCity(s,save){
   const result=await verifyEvent(s.eventId,{signal:op.signal});
   if(op.signal.aborted)return;
   controller=null;
-  status.set(s.eventId,result);
+  status.set(s.eventId,{...result,slotId:s.id});
   if(save&&result.ok&&outcome(s).eligible&&!plan){
     plan={id:s.id,checkedAt:result.checkedAt,ref:'AS-'+crypto.randomUUID().slice(0,8)};
     closeModal();update();$('#undo').focus();
@@ -195,7 +196,7 @@ async function download(){
   modal(t('Calendar export','导出日历'),`<p role="status">${t('Rechecking the public listing before download…','正在重新核对市政资料…')}</p>`);
   const result=await verifyEvent(s.eventId,{signal:op.signal});
   if(op.signal.aborted||ref!==plan?.ref)return;
-  controller=null;status.set(s.eventId,result);
+  controller=null;status.set(s.eventId,{...result,slotId:s.id});
   if(!outcome(s).eligible){update();details(s);$('#live').focus();return}
   const href=URL.createObjectURL(new Blob([calendar(s)],{type:'text/calendar;charset=utf-8'}));
   const a=document.createElement('a');a.href=href;a.download='Paris-'+s.id+'.ics';a.click();
