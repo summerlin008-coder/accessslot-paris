@@ -50,7 +50,8 @@ test("the partner offers one public read and never accepts free text or private 
 test("local tools cannot book or alter a calendar", async () => {
   const ops=[];
   registerActions({register:x=>ops.push(x)});
-  assert.deepEqual(ops.map(x=>x.name),["prepare_review"]);
+  assert.deepEqual(ops.map(x=>x.name),["prepare_review","inspect_listing"]);
+  assert.ok(ops.every(op=>op.effect==="read" && op.availability==="local-only"));
   assert.equal(ops[0].effect,"read");
   assert.equal(ops[0].availability,"local-only");
   assert.equal((await ops[0].execute({eventId})).eventId,eventId);

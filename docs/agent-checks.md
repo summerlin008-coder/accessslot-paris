@@ -1,6 +1,6 @@
 # Browser integration checks · 13 December 2026
 
-The application tests use Node.js 24.18.1 and Chrome Headless Shell 159.0.8154.59 on Apple silicon. The test harness creates a disposable profile and blocks non-loopback traffic. It does not use an active browser session. It requires no uploaded data or paid accounts.
+The application tests use Node.js 24.18.1 and Chrome Headless Shell 159.0.8154.59 on Apple silicon. The test harness creates a disposable profile and blocks non-loopback traffic by default. The optional pinned-peer check allows the named public catalogue host. It does not use an active browser session. It requires no uploaded data or paid accounts.
 
 | Check | Observed |
 |---|---|
@@ -12,6 +12,18 @@ The application tests use Node.js 24.18.1 and Chrome Headless Shell 159.0.8154.5
 | Failure cases | No contact before approval. Changed public data, mismatched bridge replies, 429 responses, provider redirects, unapproved event arguments, absent credentials and missing consent stopped the affected path. |
 
 The initial local model failed to perform its second planner action under generic tool selection. A subsequent run succeeded but summarized only the earlier session. The final path selects an explicit function for each stage and renders all checked times and age bands independently of model prose. Reruns with the real model showed both sessions.
+
+## Four-event audit and public inspection
+
+The revised hosted graph includes a public listing action. A small local model initially failed to choose the first planning tool when both paths were described in its system message. The planner now receives only its in-page review instructions for that stage. The external bridge keeps its public inspection entry point. Rerunning the model regression with separate temporary ports passed all 22 browser checks, including the seven real inference requests.
+
+| Independent check | Result |
+|---|---|
+| `node --test tests/agent*.test.mjs` | 23 passed across the base network, listing action and batch audit. |
+| `node scripts/agent-audit-browser.mjs --check-partner` | 17 passed over three temporary origins. Both official partner checks succeeded. |
+| Same command with `--pinned-peer` | 11 passed. The local planner called the [fixed public programme](https://rawcdn.githack.com/summerlin008-coder/accessslot-paris/0a97921607be8919e13cd7c970b05369e066025d/public/partner/index.html) under its previously published revision. A third local page invoked the new main-site inspection bridge. |
+
+The two browser reports overlap. The local harness additionally uses controlled faults to test a changed file, HTTP 503, stale access data, cancellation and a stalled response. The public-peer run sends only the four public event numbers and ordinary bridge metadata. Both runs checked readings for 127757 and 11050 from an external caller, plus denial and an out-of-catalogue ID. Each report is printed as JSON lines and includes the exact action IDs and evidence hashes.
 
 ## Reproduction
 
@@ -30,4 +42,4 @@ llama-server --offline -m "$QWEN_GGUF" -a qwen3-0.6b \
 
 In another terminal run `node scripts/agent-browser.mjs --check-partner --local-model`. For the local UI use the loopback provider base `http://127.0.0.1:51993/v1`, model `qwen3-0.6b`, and any disposable non-secret value in the key box. This local setup does not use a provider account. Stop the model process after the demonstration.
 
-These runs exercised local HTTP only. A hosted HTTPS pair needs its own deployment and browser checks. The published Stage One validation script was still pending as of the check date. The official helper results above cannot establish a competition outcome.
+The browser harness exercised a local planner and both a local and a pinned HTTPS partner. Recheck the newly published planner URL from an independent origin after deployment. The formal Stage One validation script was still pending as of the check date. The official helper results above cannot establish a competition outcome.

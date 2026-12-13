@@ -1,3 +1,4 @@
+import { listingAction } from "./listing-action.mjs";
 import { eventInput, publicId } from "./public-id.js";
 
 export function registerActions(actions) {
@@ -9,4 +10,5 @@ export function registerActions(actions) {
       return { eventId: publicId(eventId), action: "show-public-sessions-for-review", booked: false };
     },
   });
+  actions.register(listingAction());
 }

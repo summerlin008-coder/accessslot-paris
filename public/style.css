@@ -66,3 +66,6 @@ dialog a,dialog p,dialog strong{overflow-wrap:anywhere}dl{display:grid;grid-temp
 
 @media(min-width:1031px){.slotTime{position:relative;left:var(--mid);transform:translateX(-50%);width:max-content}}
 @media(min-width:801px) and (max-height:880px){.hero{padding:16px 28px;gap:5px}.hero h1{font-size:36px}main{margin-top:17px}.board .listing{padding:6px 0}.board{padding-block:5px}.verdict{padding-block:12px;margin:11px 0}.timeRow{padding:3px 0 8px}.group{padding-top:10px;margin-top:10px}.switch{margin-block:5px 9px}}
+
+#scan{background:var(--ink);color:white;border-color:var(--ink)}#scan:hover{background:#2c475d}#batchResult{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:7px 14px;border:1px solid #b3c6c9;border-radius:10px;background:#eef2f4;font-size:14px;margin-top:10px}#batchResult.goodResult b,.passRow span{color:var(--green)}#batchResult.badResult b,.failedRow span{color:var(--red)}.reportList section{padding:10px 0;border-top:1px solid var(--line);font-size:14px}.reportList section span{display:block;margin-top:3px}progress{width:100%;accent-color:var(--green)}#progressLabel{font-weight:600}#report{font-size:14px}
+@media(min-width:1031px) and (max-width:1110px){.boardHeading{flex-wrap:wrap}.boardHeading h2{font-size:24px}}

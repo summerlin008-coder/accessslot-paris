@@ -4,7 +4,7 @@
 
 Use Node.js 22 or newer. The committed local configuration serves a main site and a separate public programme. Run `npm run dev`, open [the planner](http://127.0.0.1:52186/) and inspect [the public programme](http://127.0.0.1:52187/partner/).
 
-1. Use **Check partner site**, then decline. The page must not contact the partner or an inference provider.
+1. Open **Run with agents**, choose the direct check and decline access. The page must not contact the partner or an inference provider.
 2. Repeat and approve. The browser checks the manifest, network, links and public event data against SHA-256 records from the main site. It discovers the partner's action through the reference bridge, invokes `read_sessions` with the selected public event ID and checks the reply against the data. This direct action needs no inference service.
 3. For a model-assisted review, choose **Run with agents**. Select a venue. Enter a trusted provider base URL, model and key. Use a provider supporting browser CORS, OpenAI-compatible streaming Chat Completions, explicit function selection and serial tool calls. The endpoint must allow the Authorization and Content-Type headers. Review the destinations and choose **Allow once**. A run can make seven model requests and the provider may charge for them. A blank key stops this path.
 4. Open the receipt. Event 127757 has performances at 18:30 and 20:00 Paris time, with different ages. The visitor reviews the local result before changing the plan. An entry in the plan confers no reservation or seat.
@@ -17,7 +17,33 @@ The main site's [manifest](../public/agent-manifest.json) points to [accessslot_
 
 The local [prepare_review](../public/agent/site-actions.js) action returns an event reference. Only a successful, matching remote read and local receipt can trigger the page's review callback. Model calls use constrained tool names and arguments. The planner chooses which topic to highlight. The application renders every verified session and its restrictions directly from the checked data, even if the model misses a time or returns an unknown focus. Private scheduling, age comparisons and additions to the plan remain browser actions outside the model. The loaded sources form a dated programme snapshot. The separate city refresh is the freshness check.
 
-The public catalogue is reusable by another conforming caller. Point a network tool at the catalogue base URL followed by `accessslot_public`. Allow the catalogue's exact origin. Use the [manifest](../public/partner/agent-manifest.json), [links](../public/partner/links.json) and [ODbL data](../public/partner/events.json). The catalogue's bridge permits any caller to perform the single read. The main site shares no personal data or actions through its own bridge.
+The public catalogue is reusable by another conforming caller. Point a network tool at the catalogue base URL followed by `accessslot_public`. Allow the catalogue's exact origin. Use the [manifest](../public/partner/agent-manifest.json), [links](../public/partner/links.json) and [ODbL data](../public/partner/events.json). The catalogue's bridge permits any caller to perform the single read. The main site exposes a different read-only operation. Neither bridge has access to a calendar or private review action.
+
+## One public batch, four receipts
+
+[The audit module](../public/agent/audit.mjs) obtains one affirmative grant for four specific IDs on one named network. It checks the planner's allowed origin, the published link, four SHA-256 digests, the Neuro SAN front agent, the action schema and the five local session records. Only the local venue reference and editorial note are absent from the published programme. Every one of the 24 shared fields is compared, including explicit unknown values.
+
+The batch opens one official ActionBridgeClient channel. An ActionRegistry validates and dispatches read_sessions sequentially. No model is involved. The response contains a reviewer-scoped run ID, consent timestamp, network URL, version hashes, checked session IDs, per-action request IDs, expected and observed response hashes, and ordered public steps. The digests check consistency with this edition. They are computed by the caller and provide no independent signature of venue availability.
+
+Each event must return exactly its expected rows. A changed edition blocks bridge access. A failed or mismatched action preserves the other results but cannot produce an overall success. Cancelling or timing out closes the channel, stops further dispatches and marks remaining actions as skipped. No attempt is retried until a fresh grant. The separate Paris Data check is needed for current city records.
+
+## Inspect a citywide listing from a different site
+
+The [main bridge](../public/bridge/bridge-actions.js) exports only `inspect_listing` from `accessslot_paris`. Its [public index](../public/listing/index.json) covers 121 free listings. Unlike the four library events, these listings carry screening flags only. One through ten ASCII digits are accepted as a string. An unknown ID cannot produce a successful receipt. The [listing desk](../public/listing/index.html) displays the source, sample selection and limitations.
+
+The [standalone browser caller](../scripts/agent-caller.mjs) shows the reference registry and bridge invocation. Serve this file under `/scripts/` on a separate origin and the reference runtime under `/public/runtime/`. Use an explicit click and show the exact origin, event number and operation before contacting the planner.
+
+```js
+import {inspectFromAnotherSite} from "/scripts/agent-caller.mjs";
+const receipt = await inspectFromAnotherSite({
+  base: "https://summerlin008-coder.github.io/accessslot-paris/",
+  eventId: "127757",
+  consent: ({origin,eventId}) => confirm("Read public listing " + eventId + " from " + origin + "?")
+});
+console.log(receipt.action, receipt.requestId, receipt.result);
+```
+
+Event 127757 returns two slots, a general-audience warning and a time-offset flag. Event 11050 exercises a record outside the five-session planner. Always check the returned source before drawing conclusions about access or admission.
 
 ## Consent, credentials and failures
 
@@ -34,7 +60,7 @@ The two sites can live in different subdirectories on separate HTTPS origins. Co
 AGENT_PEER_BASE="$PARTNER_HTTPS_BASE" npm run build
 ```
 
-For a staged copy of the application, `node scripts/agent-build.mjs --out dist --peer-base "$PARTNER_HTTPS_BASE"` updates only the agent artifacts. This script generates both resolved networks and discovery files with the official helper, then runs its `--check` mode. It calculates the remote tool name from the entire URL path using the reference runtime, including subpaths and long release identifiers. Deploy the two outputs from the same build. If a host rewrites published JSON, the integrity check will stop the review. A peer base change needs a new main-site build.
+For a staged copy of the application, `node scripts/agent-build.mjs --out dist --peer-base "$PARTNER_HTTPS_BASE"` copies the agent runtime, bridge, programme, local engine and listing desk, then updates the agent artifacts. This script generates both resolved networks and discovery files with the official helper, then runs its `--check` mode. It calculates the remote tool name from the entire URL path using the reference runtime, including subpaths and long release identifiers. Deploy the two outputs from the same build. If a host rewrites published JSON, the integrity check will stop the review. A peer base change needs a new main-site build.
 
 Serve JSON and JavaScript with their correct MIME types and CORS on public JSON. The partner's `bridge/action-bridge.html` must be served as HTML and allow embedding by the main site. Do not redirect that path to a single-page application or set X-Frame-Options to SAMEORIGIN there. The main site must allow the chosen provider and partner in connect-src and the partner in frame-src. Restrict scripts to the serving origin. Keep all keys and the private test directory off both sites.
 

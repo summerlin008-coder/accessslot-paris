@@ -34,7 +34,7 @@ const sessions = CATALOG.sessions.map(row=>Object.fromEntries(fields.filter(k=>O
 const ids = new Set(sessions.map(row=>row.eventId));
 if (!EVENT_IDS.every(id=>ids.has(id)) || ids.size!==EVENT_IDS.length) throw Error("The published event allowlist differs from the catalog.");
 if (site !== target) {
-  for (const path of ["agent","runtime","partner"]) await cp(join(site,path),join(target,path),{recursive:true});
+  for (const path of ["agent","runtime","partner","bridge","listing","engine"]) await cp(join(site,path),join(target,path),{recursive:true});
 }
 await mkdir(folder,{recursive:true});
 await cp(join(site,"agent/public-id.js"),join(folder,"public-id.js"));
@@ -54,9 +54,9 @@ function agent(name,description,instructions,tools) {
 }
 const desk = agent("programme_desk","Read one listed event from the dated City of Paris snapshot.",
   "Call website_read_sessions with the eventId supplied in the request. State local times, ages and whether a reservation is required.", ["website_read_sessions"]);
-const planner = agent("visit_planner","Prepare a private review of one public event.",
-  "First delegate the selected event ID to programme_check. Then call website_prepare_review with that eventId. The visitor will decide in the local schedule. Report the public session evidence only.",
-  ["programme_check","website_prepare_review"]);
+const planner = agent("visit_planner","Inspect a citywide Paris listing by event ID or prepare a private library review.",
+  "For a public listing request or when local review is unavailable, call only website_inspect_listing with one numeric eventId. Report the dated source, public conditions and any uncertainty. For a private library review on the planner page, delegate the selected public event ID to programme_check, then call website_prepare_review with that ID. The visitor decides in the local schedule.",
+  ["programme_check","website_prepare_review","website_inspect_listing"]);
 const checker = agent("programme_check","Check public session restrictions through the independent catalog.",
   "Partner tools ask another site's assistant for public facts. Never send contact details, private context or scheduling constraints. Call "+peerTool+" exactly once. Set request to the public event number. Compare age rules, time, mobility and sign language labels. State whether reservations are required.",
   [peerUrl]);
@@ -65,6 +65,7 @@ async function build(base,name,brand,agents,action) {
   const front = agents[0].name;
   const description = agents[0].function.description;
   const metadata = { description, sample_queries:["Check the sessions for event 127757.", "Does event 127396 list sign language support?"] };
+  if (!partner) metadata.sample_queries.push("Inspect public listing 127757 for audience and time inconsistencies.");
   const network = {
     metadata, llm_config:{model_name:model}, max_steps:4,
     ...(!partner ? {link_labels:{[peerUrl]:"AccessSlot Paris public programme"}} : {}),
@@ -77,7 +78,7 @@ async function build(base,name,brand,agents,action) {
     linking:{protocol:"nsdeploy-link/v1",exports:[{network:name,front_man:front,aliases:[name,front],url:name}],imports:[],link_updates:{mode:"browser-local"}},
     agent_mcp:{protocol:"nsdeploy-agent-mcp/v1",network:name,front_man:front,available:false,reason:"Static site with a registered action."},
     deployment:{mode:"static",self_contained_runtime:true,browser_mock:false,direct_byok:true,direct_mcp_requires_cors:true,public_mcp_facade:false},
-    actions:{version:1,module:partner?"./site-actions.js":"./agent/site-actions.js",bridge:"./bridge/action-bridge.html",agentTools:[action]},
+    actions:{version:1,module:partner?"./site-actions.js":"./agent/site-actions.js",bridge:"./bridge/action-bridge.html",agentTools:partner?[action]:[action,"inspect_listing"]},
   };
   await save(join(base,name+".hocon"),network);
   await save(join(base,"agent-manifest.json"),manifest);

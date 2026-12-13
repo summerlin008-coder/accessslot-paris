@@ -1,5 +1,6 @@
 import { CATALOG as data, DEFAULTS, calendar, verifyEvent } from './engine/schedule.js';
 import {evaluatePlan,analyzePlan,parseBusyICS,MAX_BUSY,MAX_ICS_BYTES} from './engine/planning.js';
+import {reconcile,publicReceipt} from './reconcile.js';
 const $=s=>document.querySelector(s), sheet=$('#sheet'), sessions=data.sessions;
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let modalSlot=null, lastShift=null, proposal=null, imported=null, stageImport=0, batch=null;
@@ -113,7 +114,7 @@ function render(){
   <p>${t('Find a library session that fits your time, age and access needs.','按时间、年龄和无障碍需求，找到合适的图书馆场次。')}</p></section>
   <main><aside>${controls()}</aside><section id="planner" aria-label="${t('Session results','场次核对结果')}"></section></main>
   <footer><p>${t('Derived from Ville de Paris, Que Faire à Paris ? · Snapshot 13 Dec 2026 · 5 sessions at 4 libraries.','来源为巴黎市活动目录 · 2026 年 12 月 13 日资料 · 4 家图书馆共 5 场。')}</p>
-  ${link(data.dataset,t('Source dataset','原始数据'))} ${link('engine/catalog.json',t('Reviewed data','已核实资料'))} ${link(data.license,'ODbL 1.0')} ${link('agent-manifest.json',t('Agent manifest','代理清单'))}<button id="how" class="text">${t('Privacy & method','隐私与核查方法')}</button></footer></div>`;
+  ${link('./listing/',t('Listing desk · 121 events','活动筛查台 · 121 条记录'))} ${link(data.dataset,t('Source dataset','原始数据'))} ${link('engine/catalog.json',t('Reviewed data','已核实资料'))} ${link(data.license,'ODbL 1.0')} ${link('agent-manifest.json',t('Agent manifest','代理清单'))}<button id="how" class="text">${t('Privacy & method','隐私与核查方法')}</button></footer></div>`;
   update();
 }
 function track(a,b,css,text=''){
@@ -176,11 +177,84 @@ function decision(){
     <button class="primary" id="review" data-detail="${best.id}">${t('Review session','核对场次')}</button></div>`:
     `<div class="verdict none"><h3>${t('None of these five sessions fits','这五场均不符合条件')}</h3><p>${t('Your plan stays empty. Check the reasons below.','未添加任何行程。请查看下方原因。')}</p>${alternatives()}</div>`;
 }
+function batchBanner(){
+ if(!batch)return '';
+ const {peer,city,count,ok}=batch;
+ return `<div id="batchResult" class="${ok?'goodResult':'badResult'}">
+ <div><b>${ok?t('✓ Four libraries checked','✓ 四馆已核实'):t('Incomplete check','核查不完整')} · ${count}/4</b>
+ <p>${t('Partner reads','合作站相符')} ${peer.matched}/4 · ${t('Paris Data matches','市政记录相符')} ${city.filter(x=>x.ok).length}/4 · ${clock(city.at(-1)?.checkedAt||peer.finishedAt)}</p></div>
+ <button id="evidence">${t('View evidence','查看依据')}</button></div>`;
+}
+function batchConsent({origin,networkUrl,eventIds}){
+ return new Promise(resolve=>{
+   pending=resolve;
+   modal(t('Check four libraries?','核对四馆资料？'),`<p>${t('One permission for four public event numbers. These checks do not call a model.','本次授权仅限这四个公开活动编号，不调用模型。')}</p>
+   <div class="note"><b>${eventIds.join(' · ')}</b>
+   <p>${t('Read five sessions from the partner','从合作站读取五个场次')}<br><strong>${esc(origin)}</strong></p>
+   <p>${t('Compare four city records','比对四份市政活动记录')}<br><strong>opendata.paris.fr</strong></p></div>
+   <p>${t('Your calendar, ages and access needs stay here. The sites receive public identifiers and ordinary connection information.','日历、年龄和无障碍需求留在本机。站点只会收到公开编号和网络连接信息。')}</p>
+   <details><summary>${t('Destination and fields','目的地与字段')}</summary><p class="fine">${esc(networkUrl)}<br>read_sessions · eventId<br>Paris Data · id, select</p></details>
+   <div class="tools"><button id="deny">${t('Decline','拒绝')}</button><button class="primary" id="allow">${t('Allow once','允许一次')}</button></div>`);
+   $('#deny').focus();
+ });
+}
+async function scan(){
+ if(controller)return;
+ const op=controller=new AbortController();
+ batch=null;audit=null;update();
+ modal(t('Checking four libraries','核对四馆'),`<p>${t('Preparing the public request…','准备公开请求…')}</p>`);
+ const onStep=({phase,completed,total})=>{
+   if(op.signal.aborted||phase==='consent')return;
+   const city=phase==='city';
+   if(!$('#progress')){
+     modal(t('Checking four libraries','核对四馆'),`<div class="note"><p id="progressLabel" role="status"></p><progress id="progress" max="8"></progress></div><p class="muted">${t('Only public event numbers. No model calls.','仅核查公开活动编号，不调用模型。')}</p><button id="stop">${t('Cancel','取消')}</button>`);
+   }
+   $('#progress').value=completed+(city?4:0);
+   $('#progressLabel').textContent=(city?t('Paris Data comparison','市政数据比对'):t('Partner checks','合作站核查'))+' · '+completed+'/'+total;
+ };
+ try{
+   const result=await reconcile({consent:batchConsent,signal:op.signal,onStep});
+   if(op.signal.aborted)return;
+   if(!result.city.length){
+     audit=`<span class="no">${esc(result.peer.message||result.peer.status)}</span> · ${t('Showing local rules.','当前显示本地规则结果。')}`;
+   }else{
+     batch=result;
+     for(const item of result.city){
+        const slot=allFor(item.eventId).find(s=>s.id===plan?.id)||allFor(item.eventId).find(s=>evaluatePlan(s,p).eligible)||allFor(item.eventId)[0];
+        status.set(item.eventId,{...item,slotId:slot.id});
+     }
+   }
+ }catch(error){if(!op.signal.aborted)audit=`<span class="no">${esc(error.message)} · ${t('Check the sources and retry.','请检查来源并重试。')}</span>`}
+ finally{if(controller===op){controller=null;closeModal();update();($('#evidence')||$('#scan')).focus({preventScroll:true})}}
+}
+function evidence(){
+ if(!batch)return;
+ const {peer,city,ok}=batch;
+ modal(t('Public evidence','公开核查记录'),`<p>${t('Partner snapshot compared with the published files. City records checked independently.','比对合作站快照与发布版本，并独立核对市政记录。')}</p>
+ <div class="reportList">${peer.entries.map(x=>{
+   const live=city.find(c=>c.eventId===x.eventId), rows=allFor(x.eventId);
+   const passed=live?.ok&&x.status==='matched';
+   return `<section class="${passed?'passRow':'failedRow'}">
+   <div class="spread"><b>${shortName(rows[0])}</b>${link(rows[0].sourceUrl,x.eventId)}</div>
+   <span>${rows.map(s=>s.start).join(' / ')} · ${t('Partner','合作站')} ${x.status} · ${t('City','市政')} ${live?.status||'—'}</span>
+   ${passed?'':`<p class="no">${esc(live?.ok?x.message:live?.message||x.status)}</p>`}</section>`;
+ }).join('')}</div>
+ <p class="fine">${esc(peer.origin)} · ${t('Snapshot','快照')} ${data.retrievedAt.slice(0,10)}<br>${t('Release digest','版本摘要')} · ${esc(peer.version?.slice(0,16)||'—')}…</p>
+ <p class="fine">${t('This receipt covers the last batch. It excludes personal inputs and booking information.','回执只记录上一次批量检查，不含个人输入或预约资料。')}</p>
+ <div class="tools"><button id="report" class="primary">${t('Download receipt','下载回执')}</button>${link('./listing/',t('Inspect city listings','查看活动筛查台'))}</div>`);
+}
+function saveReport(){
+ if(!batch)return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(publicReceipt(batch),null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='AccessSlot-public-check.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),8000);
+}
 function update(){
-  const hits=sessions.filter(s=>outcome(s).eligible).length;
+
   $('#planner').innerHTML=`<div class="spread boardHeading"><div><h2>${t('Five sessions, four libraries','四家图书馆，五个场次')}</h2>
   <p class="muted">${t('Paris time · City snapshot from 13 Dec 2026','巴黎时间 · 市政快照 · 2026 年 12 月 13 日')}</p></div>
-  <button id="agent">${t('Run with agents','使用代理核查')}</button></div>
+  <div class="tools"><button id="scan">${t('Check all four','核对四馆')}</button><button id="agent">${t('Run with agents','使用代理核查')}</button></div></div>
+  ${batchBanner()}
   <div id="receipt" role="status">${audit||''}</div>
   ${lastShift?`<div class="undoShift"><span>${t('Local trial','本地假设')} · ${lastShift.from} → ${lastShift.to}</span><button id="revertShift" class="text">${t('Restore times','还原时间')}</button></div>`:''}${decision()}
   <div class="board">${diagram()}${sessions.slice(0,2).map(line).join('')}
@@ -363,6 +437,9 @@ document.addEventListener('click',e=>{
     case 'revertShift':if(lastShift){p.busy=lastShift.busy;lastShift=null;refresh('#previewChange')}break;
     case 'jump':$('#planner').scrollIntoView();($('#review')||$('#peer')).focus({preventScroll:true});break;
     case 'lang':zh=!zh;audit=null;render();$('#lang').focus();break;
+    case 'scan':scan();break;
+    case 'evidence':evidence();break;
+    case 'report':saveReport();break;
     case 'peer':connect();break;
     case 'trace':showTrace();break;
     case 'tryRead':closeModal();connect();break;
