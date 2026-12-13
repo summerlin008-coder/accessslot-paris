@@ -69,3 +69,8 @@ dialog a,dialog p,dialog strong{overflow-wrap:anywhere}dl{display:grid;grid-temp
 
 #scan{background:var(--ink);color:white;border-color:var(--ink)}#scan:hover{background:#2c475d}#batchResult{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:7px 14px;border:1px solid #b3c6c9;border-radius:10px;background:#eef2f4;font-size:14px;margin-top:10px}#batchResult.goodResult b,.passRow span{color:var(--green)}#batchResult.badResult b,.failedRow span{color:var(--red)}.reportList section{padding:10px 0;border-top:1px solid var(--line);font-size:14px}.reportList section span{display:block;margin-top:3px}progress{width:100%;accent-color:var(--green)}#progressLabel{font-weight:600}#report{font-size:14px}
 @media(min-width:1031px) and (max-width:1110px){.boardHeading{flex-wrap:wrap}.boardHeading h2{font-size:24px}}
+
+.storyLead a{color:var(--lime);font-weight:600;margin-left:8px;display:inline-block}.gaps{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:3px;text-align:center}.gaps span{padding:8px 4px;background:#edf4eb;color:var(--green);font-size:13px}.gaps b{display:block;font-size:16px}.gaps span:nth-child(2){background:var(--ink);color:#fffefa}.actionRow{position:sticky;bottom:-1px;box-shadow:0 12px 0 12px white;padding:8px 0 2px;background:white}
+@media(max-width:800px){.storyLead a{margin:6px 0 0}.hero .storyLead{max-width:75%}}
+@media(max-width:430px){.gaps b{font-size:13px}.actionRow button{font-size:13px;padding:5px 9px}.actionRow{gap:4px}}
+@media(max-height:755px){dialog{padding:16px 22px;max-height:96dvh}dialog p,dialog label,dialog .note,dialog dl{margin:7px 0}dialog .note{padding:8px}dt,dd{padding:5px 1px}.actionRow{bottom:-2px}dialog h2{font-size:24px}}

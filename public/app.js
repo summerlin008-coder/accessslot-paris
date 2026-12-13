@@ -3,6 +3,7 @@ import {evaluatePlan,analyzePlan,parseBusyICS,MAX_BUSY,MAX_ICS_BYTES} from './en
 import {reconcile,publicReceipt} from './reconcile.js';
 const $=s=>document.querySelector(s), sheet=$('#sheet'), sessions=data.sessions;
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let pending;
 let modalSlot=null, lastShift=null, proposal=null, imported=null, stageImport=0, batch=null;
 const initial=()=>({...DEFAULTS,allowReservation:true,busy:[{start:DEFAULTS.busyStart,end:DEFAULTS.busyEnd}]});
 const timeId=(i,k)=>'busy'+(k==='start'?'Start':'End')+(i||'');
@@ -80,8 +81,10 @@ async function parseFile(file=null){
    const parsed=parseBusyICS(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
    if(id!==stageImport||!area.isConnected)return;
    if(!parsed.busy.length)throw Error(t('No busy time on this date. Nothing changed.','当日无已占用时间。未做更改。'));
-   if(parsed.busy.length+p.busy.length>MAX_BUSY)throw Error(t('Too many intervals. Clear earlier imports.','时段过多。请先清除以往导入。'));
-   imported=parsed.busy;
+   const incoming=parsed.busy.filter(a=>!p.busy.some(b=>b.locked&&b.start<=a.start&&b.end>=a.end));
+   if(!incoming.length)throw Error(t('Nothing new to import. This time is already locked.','这些时段已锁定，无新增时段。'));
+   if(incoming.length+p.busy.length>MAX_BUSY)throw Error(t('Too many intervals. Clear earlier imports.','时段过多。请先清除以往导入。'));
+   imported=incoming;
    area.innerHTML=`<div class="note"><b>${file?t('Your file','你的文件'):t('Synthetic example','合成示例')} · ${t('Paris time','巴黎时间')}</b>
    <p class="lockedTimes">${imported.map(b=>b.start+'–'+b.end).join(' · ')}</p>
    <p>${parsed.total} ${t('events read','条记录')} · ${parsed.ignored} ${t('skipped','条跳过')}</p>
@@ -94,14 +97,22 @@ async function parseFile(file=null){
 function suggest(){
  return analyzePlan(p,{blockedEventIds:[...status].filter(([,v])=>!v.ok).map(([id])=>id)}).changes;
 }
+function surrounding(s,busy){
+ const start=num(s.start),end=num(s.end);
+ const earlier=busy.map(b=>num(b.end)).filter(x=>x<=start),later=busy.map(b=>num(b.start)).filter(x=>x>=end);
+ const before=earlier.length?start-Math.max(...earlier):null,after=later.length?Math.min(...later)-end:null;
+ return `<div class="gaps"><span>${t('Before','之前')}<b>${before===null?'—':before+' min'}</b></span>
+ <span>${t('Reading','阅读时间')}<b>${s.start}–${s.end}</b></span>
+ <span>${t('After','之后')}<b>${after===null?'—':after+' min'}</b></span></div>`;
+}
 function previewChange(){
  proposal=suggest()[0];if(!proposal)return update();
  const {index,edge,session:s,from,to,after,before,minutes}=proposal;
  modal(t('Preview a time change','预览时间调整'),`<p>${label(s)} · ${s.start}–${s.end}<br>${s.venue}</p>
  <div class="timeMove"><span>${t('Busy time ','手动时段 ')}${index+1} · ${edge==='end'?t('Finish earlier','提前结束'):t('Start later','推迟开始')}</span>
  <div><s>${from}</s>　<b>${to}</b></div></div>
- <p>${t('The smallest change to one editable boundary is '+minutes+' minutes.','一个可编辑端点的最小改动量为 '+minutes+' 分钟。')}</p>
- <dl><dt>${t('Nearest gap','最短空档')}</dt><dd>${before.gapMinutes} → ${after.gapMinutes} min</dd><dt>${t('Time required','所需间隔')}</dt><dd>${p.bufferMinutes} min</dd>
+ <p>${t('This is the smallest change to one editable time. The group needs '+p.bufferMinutes+' minutes on either side.','一个可编辑端点的最小改动量为 '+minutes+' 分钟。')}</p>
+ ${surrounding(s,proposal.busy)}<dl><dt>${t('Session ages','场次年龄')}</dt><dd>${s.childOnly?t('Child ','儿童 '):''}${age(s)}</dd>
  <dt>${t('Ages and access','年龄与无障碍要求')}</dt><dd>${t('Unchanged','保留')}</dd><dt>${t('Imported blocks','导入时段')}</dt><dd>${t('Unchanged','保留')}</dd></dl>
  <p class="fine">${t('Only the example in this tab will change. Decide whether the change is possible before planning a visit. Your calendar file will stay untouched.','只调整当前标签页的假设，出行前请确认能否调整。不会改写原日历文件。')}</p>
  <div class="tools"><button id="applyChange" class="primary">${t('Try this change','试用此调整')}</button><button id="keep">${t('Keep my times','保留原时间')}</button></div>`);
@@ -111,7 +122,7 @@ function render(){
   $('#app').innerHTML=`<div class="wrap"><header><div class="brand"><img src="book.svg" alt=""><span>AccessSlot <em>Paris</em></span></div>
   <div class="tools"><a class="deskLink" href="./listing/" target="_blank" rel="noopener">${t('Listing desk','活动筛查台')} ↗</a><button id="privacy" class="text">${t('How it works','如何使用')}</button><button class="text" id="lang">${t('中文','English')}</button></div></header>
   <section class="hero"><p class="date">${t('Saturday, 23 January 2027 · Paris time','2027 年 1 月 23 日，周六 · 巴黎时间')}</p><h1>${t('Reading Night in Paris','巴黎阅读之夜')}</h1>
-  <p>${t('Find a library session that fits your time, age and access needs.','按时间、年龄和无障碍需求，找到合适的图书馆场次。')}</p></section>
+  <p class="storyLead">${t('Can an eight-year-old join the late reading?','8 岁的孩子能听晚场吗？')} <a href="?case=family" target="_blank" rel="noopener">${t('Try the family example','试用亲子案例')} ↗</a></p></section>
   <main><aside>${controls()}</aside><section id="planner" aria-label="${t('Session results','场次核对结果')}"></section></main>
   <footer><p>${t('Derived from Ville de Paris, Que Faire à Paris ? · Snapshot 13 Dec 2026 · 5 sessions at 4 libraries.','来源为巴黎市活动目录 · 2026 年 12 月 13 日资料 · 4 家图书馆共 5 场。')}</p>
   ${link('./listing/',t('Listing desk · 121 events','活动筛查台 · 121 条记录'))} ${link(data.dataset,t('Source dataset','原始数据'))} ${link('engine/catalog.json',t('Reviewed data','已核实资料'))} ${link(data.license,'ODbL 1.0')} ${link('agent-manifest.json',t('Agent manifest','代理清单'))}<button id="how" class="text">${t('Privacy & method','隐私与核查方法')}</button></footer></div>`;
@@ -135,9 +146,9 @@ const shortName=s=>s.venue.replace(/^Bibliothèque |^Médiathèque /,'');
 function line(s){
  const r=outcome(s),a=num(s.start),b=num(s.end);
  const cuts=p.busy.flatMap(x=>num(x.start)<num(x.end)?[track(Math.max(a,num(x.start)),Math.min(b,num(x.end)),'cut')]:[]).join('');
- const first=r.reasons[0]?.code;
+ const first=(r.reasons.find(x=>!['overlap','buffer'].includes(x.code))||r.reasons[0])?.code;
  const compact={buffer:t('Short by '+(p.bufferMinutes-r.gapMinutes)+' min','还差 '+(p.bufferMinutes-r.gapMinutes)+' 分钟'),age:t('Ages ','年龄 ')+age(s),overlap:t(r.overlapMinutes+' min clash','冲突 '+r.overlapMinutes+' 分钟'),pmr:t('Mobility access','行动条件不符'),sign_language:t('No sign support','不提供手语'),sign_language_unknown:t('Sign language?','手语未知'),child_required:t('Child needed','须儿童同行'),source:t('Check source','资料待查'),invalid:t('Check inputs','输入待核'),expired:t('Started','已开始'),booking:t('Must reserve','须预约')};
- const verdict=r.eligible?t('Fits','符合')+(r.gapMinutes===null?'':' · '+r.gapMinutes+' min'):compact[first]||t('Check','核对');
+ const verdict=r.eligible?t('Fits','符合')+(r.gapMinutes===null?'':' · '+r.gapMinutes+' min'):(compact[first]||t('Check','核对'))+(r.reasons.length>1?'  +'+(r.reasons.length-1):'');
  return `<article class="listing ${r.eligible?'fits':''}"><div class="identity"><h3>${esc(label(s))}</h3><span>${esc(shortName(s))}</span></div>
  <div class="timeBox"><div class="lane" aria-hidden="true">${track(a,b,r.eligible?'slot good':first==='buffer'?'slot amber':'slot locked')+cuts}</div>
  <span class="slotTime" style="--mid:${Math.min(84,Math.max(16,((a+b)/2-1080)/2.4))}%">${s.start}–${s.end}</span></div>
@@ -175,7 +186,12 @@ function decision(){
   return best?`<div class="verdict spread"><div><h3>${best.start} ${t('fits','符合条件')} · ${label(best)}</h3>
     <p>${best.eventId==='127757'?t('Georges Brassens','乔治·布拉桑馆'):best.venue} · ${book(best)}</p></div>
     <button class="primary" id="review" data-detail="${best.id}">${t('Review session','核对场次')}</button></div>`:
-    `<div class="verdict none"><h3>${t('None of these five sessions fits','这五场均不符合条件')}</h3><p>${t('Your plan stays empty. Check the reasons below.','未添加任何行程。请查看下方原因。')}</p>${alternatives()}</div>`;
+    `<div class="verdict none"><h3>${t('None of these five sessions fits','这五场均不符合条件')}</h3><p>${t('Your plan stays empty. Select a result for all reasons.','未添加行程。点击每场结果查看全部原因。')}</p>${alternatives()}</div>`;
+}
+function recordCity(s,result){
+  const earlier=batch?.city.find(x=>x.eventId===s.eventId);
+  if(earlier&&earlier.status!==result.status)batch=null;
+  status.set(s.eventId,{...result,slotId:s.id});
 }
 function batchBanner(){
  if(!batch)return '';
@@ -202,7 +218,7 @@ async function scan(){
  if(controller)return;
  const op=controller=new AbortController();
  batch=null;audit=null;update();
- modal(t('Checking four libraries','核对四馆'),`<p>${t('Preparing the public request…','准备公开请求…')}</p>`);
+ modal(t('Checking four libraries','核对四馆'),`<p>${t('Preparing the public request…','准备公开请求…')}</p>`);restoreFocus=$('#scan');
  const onStep=({phase,completed,total})=>{
    if(op.signal.aborted||phase==='consent')return;
    const city=phase==='city';
@@ -231,13 +247,14 @@ function evidence(){
  if(!batch)return;
  const {peer,city,ok}=batch;
  modal(t('Public evidence','公开核查记录'),`<p>${t('Partner snapshot compared with the published files. City records checked independently.','比对合作站快照与发布版本，并独立核对市政记录。')}</p>
+ ${peer.ok?'':`<p class="no">${esc(peer.message||peer.status)}</p>`}
  <div class="reportList">${peer.entries.map(x=>{
    const live=city.find(c=>c.eventId===x.eventId), rows=allFor(x.eventId);
    const passed=live?.ok&&x.status==='matched';
    return `<section class="${passed?'passRow':'failedRow'}">
    <div class="spread"><b>${shortName(rows[0])}</b>${link(rows[0].sourceUrl,x.eventId)}</div>
    <span>${rows.map(s=>s.start).join(' / ')} · ${t('Partner','合作站')} ${x.status} · ${t('City','市政')} ${live?.status||'—'}</span>
-   ${passed?'':`<p class="no">${esc(live?.ok?x.message:live?.message||x.status)}</p>`}</section>`;
+   ${passed||(!peer.ok&&x.status==='skipped'&&live?.ok)?'':`<p class="no">${esc(live?.ok?x.message:live?.message||x.status)}</p>`}</section>`;
  }).join('')}</div>
  <p class="fine">${esc(peer.origin)} · ${t('Snapshot','快照')} ${data.retrievedAt.slice(0,10)}<br>${t('Release digest','版本摘要')} · ${esc(peer.version?.slice(0,16)||'—')}…</p>
  <p class="fine">${t('This receipt covers the last batch. It excludes personal inputs and booking information.','回执只记录上一次批量检查，不含个人输入或预约资料。')}</p>
@@ -265,10 +282,24 @@ function update(){
   $('#jump').textContent=$('.verdict h3').textContent+' ↓';
 }
 render();
+async function loadFamilyExample(){
+  const id=++stageImport;
+  modal('Family example','<p>Reading the local example calendar…</p>');
+  try{
+    const file=await fetch('./engine/example.ics',{credentials:'omit',signal:AbortSignal.timeout(9000)});
+    if(!file.ok)throw Error();
+    const prepared=parseBusyICS(await file.text());
+    if(id===stageImport){
+      p.childAge=8;p.busy.push(...prepared.busy);closeModal();refresh();
+      audit='<b>Synthetic calendar · Age 8</b><p>Two busy times. Keep a 30-minute gap. Choose Check all four, then preview the smallest change.</p>';
+      update();
+    }
+  }catch{if(id===stageImport){closeModal();audit='<span class="no">Example failed to load. Use Import calendar to try again.</span>';update()}}
+}
 
 function modal(title,html){
   sheet.innerHTML=`<div class="spread"><h2 id="modalTitle">${esc(title)}</h2><button type="button" id="close" class="text" aria-label="${t('Close','关闭')}">✕</button></div>${html}`;
-  if(!sheet.open){restoreFocus=document.activeElement;sheet.showModal();}else $('#close')?.focus({preventScroll:true});
+  if(!sheet.open){restoreFocus=document.activeElement===document.body?($('#scan')||$('#peer')):document.activeElement;sheet.showModal();}else $('#close')?.focus({preventScroll:true});
   sheet.scrollTop=0;
 }
 async function showTrace(){
@@ -284,7 +315,7 @@ async function showTrace(){
     <button class="primary" id="tryRead">${t('Check partner site','核对合作站资料')}</button>`);
   }catch{modal(t('Example unavailable','记录不可用'),'<p>'+t('Reload and try again.','请刷新后重新尝试。')+'</p>')}
 }
-let pending;
+
 function closeModal(){
   stageImport++; imported=null; proposal=null;
   const interrupted=Boolean(controller);
@@ -311,7 +342,7 @@ function details(s){
   <p>${s.free?t('Free admission','免费'):t('Check price','请核实价格')} · ${book(s)} · ${link(s.sourceUrl,t('City listing','活动原文'))}</p>
   <div class="note fine">${t('A fresh check sends the public event number to Paris Data. Saving affects only this tab. No place will be reserved.','实时复核会向巴黎市公开数据平台发送活动编号。保存只影响本标签页，不会代你预约。')}</div>
   <p id="live" tabindex="-1" class="fine" role="status">${prior?esc(prior.message)+' '+clock(prior.checkedAt):t('City snapshot · 13 Dec 2026','市政资料快照 · 2026 年 12 月 13 日')}</p>
-  <div class="tools">${r.eligible&&!plan?`<button class="primary" id="confirm" data-session="${s.id}">${t('Verify & add to plan','核实并加入行程')}</button>`:''}
+  <div class="tools actionRow">${r.eligible&&!plan?`<button class="primary" id="confirm" data-session="${s.id}">${t('Verify & add to plan','核实并加入行程')}</button>`:''}
   <button id="check" data-session="${s.id}">${t('Check city data','核对市政数据')}</button></div>
   ${plan?`<p class="fine">${t('Undo your current choice before adding another.','如想换场，请先撤销当前行程。')}</p>`:''}`);
 }
@@ -323,7 +354,7 @@ async function checkCity(s,save){
   const result=await verifyEvent(s.eventId,{signal:op.signal});
   if(op.signal.aborted)return;
   controller=null;
-  status.set(s.eventId,{...result,slotId:s.id});
+  recordCity(s,result);
   if(save&&result.ok&&outcome(s).eligible&&!plan){
     plan={id:s.id,checkedAt:result.checkedAt,ref:'AS-'+crypto.randomUUID().slice(0,8)};
     closeModal();update();$('#undo').focus();
@@ -337,7 +368,7 @@ async function download(){
   modal(t('Calendar export','导出日历'),`<p role="status">${t('Rechecking the public listing before download…','正在重新核对市政资料…')}</p>`);
   const result=await verifyEvent(s.eventId,{signal:op.signal});
   if(op.signal.aborted||ref!==plan?.ref)return;
-  controller=null;status.set(s.eventId,{...result,slotId:s.id});
+  controller=null;recordCity(s,result);
   if(!outcome(s).eligible){update();details(s);$('#live').focus();return}
   const href=URL.createObjectURL(new Blob([calendar(s)],{type:'text/calendar;charset=utf-8'}));
   const a=document.createElement('a');a.href=href;a.download='Paris-'+s.id+'.ics';a.click();
@@ -414,7 +445,7 @@ document.addEventListener('click',e=>{
   switch(btn.id){
     case 'close':case 'stop':closeModal();break;
     case 'solo':case 'family':case 'reset':
-      if(btn.id==='reset'){p=initial();lastShift=null}else p.childAge=btn.id==='solo'?null:(p.childAge??8);
+      if(btn.id==='reset'){p=initial();lastShift=null;audit=null}else p.childAge=btn.id==='solo'?null:(p.childAge??8);
       refresh('#'+btn.id);break;
     case 'addTime':{
       const index=p.busy.filter(b=>!b.locked).length;
@@ -464,3 +495,4 @@ document.addEventListener('click',e=>{
     <p>${t('Nothing is booked. Closing this tab clears your plan. Exported files stay on your device. Check routes and availability with the library.','不会代你预约。关闭标签页即清除行程，已导出的文件仍在本机。请联系图书馆确认路线和余位。')}</p>${link(data.dataset,t('City source','市政来源'))}`);break;
   }
 });
+if(new URLSearchParams(location.search).get('case')==='family')void loadFamilyExample();

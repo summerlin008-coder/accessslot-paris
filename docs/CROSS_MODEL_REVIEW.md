@@ -44,3 +44,18 @@ The public partner checker is a technical preflight. Competition acceptance and 
 ## V5.0.1 · Retry the selected performance
 
 The expanded test found a real problem with a two-performance listing. Retrying a failed check for 20:00 opened the first performance at 18:30. Keep the selected slot ID alongside the event-level result. Also keep an empty age field blank and use the blocked state on the mobile result shortcut. The expanded isolated suite passed all 28 scenarios, including refusal, city failures, retry identity, start-time cutoffs, navigation and bilingual layouts. The saved demonstration's successful desktop path is unchanged.
+
+## V6 to V9 · Second judging pass
+
+The comparison starts at v5.0.1. A judge could see the timing conflict, yet could not reproduce a useful alternative in one path. Other sites could call the companion programme, but the main planner contributed no public lookup of its own. We used observable checks instead of estimating award odds.
+
+| Criterion | Previous limitation | Release evidence |
+|---|---|---|
+| Technical implementation | A visitor without a key could check one library. | Four individually scoped bridge reads with one grant, compared with four independent city lookups. A different browser origin calls the planner's inspection action on a listing outside the demonstration. |
+| Design | The time diagram showed two sessions at one branch. | Five aligned rows across four libraries, editable and locked commitments, exact before and after gaps, an explicit preview and a reversible change. |
+| Potential impact | Only five hand-reviewed sessions and no way to inspect the wider feed. | The [public index](listings.md) extends screening to 121 listings. This is measured coverage, not user adoption. |
+| Quality of idea | The example ended with no match. | Moving one editable boundary preserves the age, mobility and buffer requirements. Requiring unconfirmed sign language stops export. The browser never moves an imported commitment. |
+
+The independent retest found additional issues. A combined time and age failure obscured the age limit. A later failed city check left the previous batch green. Cancelling the family example during a slow file read could still apply it. Duplicate imports repeated an existing block. The final implementation prioritizes hard restrictions, clears obsolete results, guards the async import and rejects covered intervals. The filmed path uses a synthetic local calendar. Browser agents run a real local model. The bulk check uses a public action directly.
+
+The unresolved limits are the narrow hand-reviewed event set, lack of ticket inventory and absence of a community accessibility trial. An offline receipt consistency test cannot establish what a remote server actually served. The compounding effects of external hosting and city data changes remain deployment risks.
