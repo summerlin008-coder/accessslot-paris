@@ -70,6 +70,24 @@ function line(s){
   ${s.eventId!=='127757'?'<p class="muted">'+s.venue+'</p>':''}<p class="${r.eligible?'yes':'no'}">${r.eligible?'✓ ':'× '}${esc(why(s,r))}</p></div>
   <button data-detail="${s.id}" aria-label="${s.start} ${label(s)} ${t('details','详情')}">${t('Details','详情')}</button></article>`;
 }
+function alternatives(){
+  const valid=s=>outcome(s);
+  const candidates=sessions.flatMap(s=>{
+    const r=valid(s);
+    if(r.reasons.length!==1||r.reasons[0].code!=='buffer'||num(s.start)<num(p.busyEnd))return [];
+    const end=num(s.start)-p.bufferMinutes;
+    const time=n=>String(n).padStart(2,'0');
+    const busyEnd=time(Math.floor(end/60))+':'+time(end%60);
+    if(!evaluate(s,{...p,busyEnd}).eligible)return [];
+    return [{s,busyEnd,delta:num(p.busyEnd)-end}];
+  }).sort((a,b)=>a.delta-b.delta);
+  const best=candidates[0];
+  if(!best)return '';
+  return `<details class="alternative"><summary>${t('What if I finish '+best.delta+' minutes earlier?','如果能提前 '+best.delta+' 分钟结束呢？')}</summary>
+  <p>${best.s.venue} · ${best.s.start} · ${label(best.s)}</p>
+  <p>${t('Finishing by '+best.busyEnd+' would preserve your '+p.bufferMinutes+' min buffer and all access requirements. Your times are unchanged.','若 '+best.busyEnd+' 前结束，可保留 '+p.bufferMinutes+' 分钟间隔与所有无障碍要求。当前设置未变。')}</p>
+  <button data-detail="${best.s.id}">${t('See current constraint','查看当前限制')}</button></details>`;
+}
 function decision(){
   if(plan){
     const s=lookup(plan.id), valid=outcome(s).eligible;
@@ -82,14 +100,14 @@ function decision(){
   return best?`<div class="verdict spread"><div><h3>${best.start} ${t('fits','符合条件')} · ${label(best)}</h3>
     <p>${best.eventId==='127757'?t('Free entry', '免费入场'):best.venue} · ${book(best)}</p></div>
     <button class="primary" id="review" data-detail="${best.id}">${t('Review session','核对场次')}</button></div>`:
-    `<div class="verdict none"><h3>${t('None of these five sessions fits','这五场均不符合条件')}</h3><p>${t('Your plan stays empty. Check the reasons below.','未添加任何行程。请查看下方原因。')}</p></div>`;
+    `<div class="verdict none"><h3>${t('None of these five sessions fits','这五场均不符合条件')}</h3><p>${t('Your plan stays empty. Check the reasons below.','未添加任何行程。请查看下方原因。')}</p>${alternatives()}</div>`;
 }
 function update(){
   const expanded=$('#more')?.open||sessions.slice(2).some(s=>outcome(s).eligible);
   $('#planner').innerHTML=`<div class="spread"><div><h2>Bibliothèque Georges Brassens</h2>
     <p class="muted">${t('14th arrondissement · Different ages for each reading','巴黎十四区 · 两场年龄要求不同')} · ${link(sessions[0].sourceUrl,t('City listing','活动原文'))}</p></div></div>
     ${diagram()}<div class="tools"><button id="peer">${t('Check partner site','核对合作站资料')}</button>
-    <button id="agent">${t('Run with agents','使用代理核查')}</button><span class="fine">${t('Snapshot · 13 Dec 2026','快照 · 2026 年 12 月 13 日')}</span></div>
+    <button id="agent">${t('Run with agents','使用代理核查')}</button><button class="text" id="trace">${t('See a recorded run','查看实测记录')}</button><span class="fine">${t('Snapshot · 13 Dec 2026','快照 · 2026 年 12 月 13 日')}</span></div>
     <div id="receipt" role="status">${audit||''}</div>${decision()}
     <div class="spread"><h3>${t('At Georges Brassens','乔治·布拉桑馆的场次')}</h3><span class="fine">${t('Local rules · No ticket inventory','本地规则 · 不含余票')}</span></div>
     ${sessions.slice(0,2).map(line).join('')}
@@ -103,6 +121,19 @@ function modal(title,html){
   sheet.innerHTML=`<div class="spread"><h2 id="modalTitle">${esc(title)}</h2><button id="close" class="text" aria-label="${t('Close','关闭')}">✕</button></div>${html}`;
   if(!sheet.open){restoreFocus=document.activeElement;sheet.showModal();}
   sheet.scrollTop=0;
+}
+async function showTrace(){
+  try{
+    const response=await fetch('./example-run.json',{credentials:'omit'});
+    if(!response.ok)throw Error();
+    const run=await response.json();
+    modal(t('Recorded agent run','代理实测记录'),`<p>${esc(run.model)} · ${run.date} · ${t('Saved local test','已保存的本机测试')}</p>
+    <p class="note">${t('Event 127757 · This example does not run a model or change your plan.','活动 127757 · 这份记录不会调用模型或改动你的日程。')}</p>
+    <ol class="steps">${run.steps.map(x=>'<li>'+esc(x)+'</li>').join('')}</ol>
+    <p><strong>${run.modelCalls} ${t('model calls','次模型调用')} · ${esc(run.focus)}</strong></p>
+    <p>${esc(run.answer)}</p><p class="fine">${t('Model chose a focus. The browser rendered verified facts from the read receipt.','模型选择核查重点，浏览器按回执展示已经核对的事实。')}</p>
+    <button class="primary" id="tryRead">${t('Check partner site','核对合作站资料')}</button>`);
+  }catch{modal(t('Example unavailable','记录不可用'),'<p>'+t('Reload and try again.','请刷新后重新尝试。')+'</p>')}
 }
 let pending;
 function closeModal(){
@@ -156,10 +187,10 @@ async function download(){
   const a=document.createElement('a');a.href=href;a.download='Paris-'+s.id+'.ics';a.click();
   setTimeout(()=>URL.revokeObjectURL(href),8000);closeModal();
 }
-function consent({origin,eventId,provider}){
+function consent({origin,eventId,provider,networkUrl}){
   return new Promise(resolve=>{
     pending=resolve;
-    modal(t('Allow this one check?','仅允许本次核查？'),`<p><strong>${esc(origin)}</strong></p>
+    modal(t('Allow this one check?','仅允许本次核查？'),`<p><strong>${esc(origin)}</strong>${networkUrl?.startsWith('https:')?'<br><span class="fine">'+esc(new URL(networkUrl).pathname)+'</span>':''}</p>
     <p>${t('Read the public programme for event','读取公开活动资料，编号')} <b>${esc(eventId)}</b> · ${allFor(eventId)[0].venue}</p>
     <p>${t('The other site gets the public event number and standard connection information. Ages, access needs and busy times stay in this tab.','对端只收到公开活动编号及标准网络连接信息。年龄、无障碍需求和已有安排仅留在本标签页。')}</p>
     <div class="note">${provider?t('Your provider may charge for up to 7 model calls. It receives the key, public event facts and agent instructions.','推理服务可能对最多 7 次调用收费。它会收到密钥、公开活动信息和代理指令。')+'<br><strong>'+esc(provider)+'</strong>':t('Direct read · No model key or model calls','直接读取 · 无需密钥，不调用模型')}</div>
@@ -228,6 +259,8 @@ document.addEventListener('click',e=>{
     case 'jump':$('#planner').scrollIntoView();($('#review')||$('#peer')).focus({preventScroll:true});break;
     case 'lang':zh=!zh;audit=null;render();$('#lang').focus();break;
     case 'peer':connect();break;
+    case 'trace':showTrace();break;
+    case 'tryRead':closeModal();connect();break;
     case 'agent':setupAgent();break;
     case 'direct':{const id=$('#event').value;closeModal();connect(id);break}
     case 'start':{

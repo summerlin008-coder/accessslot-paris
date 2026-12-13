@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-13",
+  "model": "Qwen3-0.6B · local CPU",
+  "eventId": "127757",
+  "steps": [
+    "Partner network and snapshot verified.",
+    "Planner started.",
+    "Checking programme rules.",
+    "Reading public sessions.",
+    "Public session evidence matched the partner release.",
+    "Ready for a private review. No reservation was made."
+  ],
+  "modelCalls": 7,
+  "answer": "Mobility access listed. Sign language unavailable. Reservation required. 18:30–19:15 · ages 7–107. 20:00–20:45 · ages 11–111.",
+  "focus": "BOOKING"
+}

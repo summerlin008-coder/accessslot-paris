@@ -51,7 +51,7 @@ function bounded(signal) {
 async function readPartner(cfg, eventId, consent, signal, provider) {
   signal.throwIfAborted();
   const purpose = "Read published session details for event " + eventId + ". No calendar, age, or access preferences are sent.";
-  const approved = await consent?.({ origin:cfg.peerOrigin, eventId, purpose, provider });
+  const approved = await consent?.({ origin:cfg.peerOrigin, eventId, purpose, provider, networkUrl:cfg.peerUrl });
   check(approved === true, "Partner access declined. No partner or model request was sent.");
   signal.throwIfAborted();
   const files = {};
