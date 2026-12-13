@@ -3,6 +3,8 @@ import {evaluatePlan,analyzePlan,parseBusyICS,MAX_BUSY,MAX_ICS_BYTES} from './en
 import {reconcile,publicReceipt} from './reconcile.js';
 const $=s=>document.querySelector(s), sheet=$('#sheet'), sessions=data.sessions;
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const trialMode=new URLSearchParams(location.search).get('trial')==='1';
+if(trialMode)document.documentElement.classList.add('trialMode');
 let pending;
 let modalSlot=null, lastShift=null, proposal=null, imported=null, stageImport=0, batch=null;
 const initial=()=>({...DEFAULTS,allowReservation:true,busy:[{start:DEFAULTS.busyStart,end:DEFAULTS.busyEnd}]});
@@ -120,12 +122,12 @@ function previewChange(){
 function render(){
   document.documentElement.lang=zh?'zh-CN':'en';
   $('#app').innerHTML=`<div class="wrap"><header><div class="brand"><img src="book.svg" alt=""><span>AccessSlot <em>Paris</em></span></div>
-  <div class="tools"><a class="deskLink" href="./listing/" target="_blank" rel="noopener">${t('Listing desk','活动筛查台')} ↗</a><button id="privacy" class="text">${t('How it works','如何使用')}</button><button class="text" id="lang">${t('中文','English')}</button></div></header>
+  <div class="tools"><a class="navCity" href="./city/">${t('Plan across Paris','全城规划')}</a><a class="deskLink" href="./trial/">${t('User trial','试用反馈')}</a><a class="deskLink" href="./listing/" target="_blank" rel="noopener">${t('Listing desk','活动筛查台')} ↗</a><button id="privacy" class="text">${t('How it works','如何使用')}</button><button class="text" id="lang">${t('中文','English')}</button></div></header>
   <section class="hero"><p class="date">${t('Saturday, 23 January 2027 · Paris time','2027 年 1 月 23 日，周六 · 巴黎时间')}</p><h1>${t('Reading Night in Paris','巴黎阅读之夜')}</h1>
   <p class="storyLead">${t('Can an eight-year-old join the late reading?','8 岁的孩子能听晚场吗？')} <a href="?case=family" target="_blank" rel="noopener">${t('Try the family example','试用亲子案例')} ↗</a></p></section>
-  <main><aside>${controls()}</aside><section id="planner" aria-label="${t('Session results','场次核对结果')}"></section></main>
+  <nav class="mobileNav"><a href="./city/">${t('Plan across Paris','全城规划')}</a><a href="./trial/">${t('User trial','试用反馈')}</a><a href="./listing/">${t('Listing desk','活动筛查台')}</a></nav><main><aside>${controls()}</aside><section id="planner" aria-label="${t('Session results','场次核对结果')}"></section></main>
   <footer><p>${t('Derived from Ville de Paris, Que Faire à Paris ? · Snapshot 13 Dec 2026 · 5 sessions at 4 libraries.','来源为巴黎市活动目录 · 2026 年 12 月 13 日资料 · 4 家图书馆共 5 场。')}</p>
-  ${link('./listing/',t('Listing desk · 121 events','活动筛查台 · 121 条记录'))} ${link(data.dataset,t('Source dataset','原始数据'))} ${link('engine/catalog.json',t('Reviewed data','已核实资料'))} ${link(data.license,'ODbL 1.0')} ${link('agent-manifest.json',t('Agent manifest','代理清单'))}<button id="how" class="text">${t('Privacy & method','隐私与核查方法')}</button></footer></div>`;
+  ${link('./connect/',t('Use in another app','其他应用接入'))} ${link('./listing/',t('Listing desk · 121 events','活动筛查台 · 121 条记录'))} ${link(data.dataset,t('Source dataset','原始数据'))} ${link('engine/catalog.json',t('Reviewed data','已核实资料'))} ${link(data.license,'ODbL 1.0')} ${link('agent-manifest.json',t('Agent manifest','代理清单'))}<button id="how" class="text">${t('Privacy & method','隐私与核查方法')}</button></footer></div>`;
   update();
 }
 function track(a,b,css,text=''){
@@ -291,7 +293,7 @@ async function loadFamilyExample(){
     const prepared=parseBusyICS(await file.text());
     if(id===stageImport){
       p.childAge=8;p.busy.push(...prepared.busy);closeModal();refresh();
-      audit='<b>Synthetic calendar · Age 8</b><p>Two busy times. Keep a 30-minute gap. Choose Check all four, then preview the smallest change.</p>';
+      audit=trialMode?'<b>Synthetic calendar · Age 8</b>':'<b>Synthetic calendar · Age 8</b><p>Two busy times. Keep a 30-minute gap. Choose Check all four, then preview the smallest change.</p>';
       update();
     }
   }catch{if(id===stageImport){closeModal();audit='<span class="no">Example failed to load. Use Import calendar to try again.</span>';update()}}
@@ -340,7 +342,7 @@ function details(s){
   <p class="${r.eligible?'yes':'no'}">${esc(why(s))}</p><dl>${fields.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
   ${s.eventId==='127757'?`<p class="muted">${t('The listing says “all ages”. Its session notes set different limits for each reading.','活动总标签为全年龄，单场详情另有两组年龄限制。')}</p>`:''}
   <p>${s.free?t('Free admission','免费'):t('Check price','请核实价格')} · ${book(s)} · ${link(s.sourceUrl,t('City listing','活动原文'))}</p>
-  <div class="note fine">${t('A fresh check sends the public event number to Paris Data. Saving affects only this tab. No place will be reserved.','实时复核会向巴黎市公开数据平台发送活动编号。保存只影响本标签页，不会代你预约。')}</div>
+  ${trialMode?'<p class="fine">Saving affects only this tab. No place will be reserved.</p>':''}<div class="note fine">${t('A fresh check sends the public event number to Paris Data. Saving affects only this tab. No place will be reserved.','实时复核会向巴黎市公开数据平台发送活动编号。保存只影响本标签页，不会代你预约。')}</div>
   <p id="live" tabindex="-1" class="fine" role="status">${prior?esc(prior.message)+' '+clock(prior.checkedAt):t('City snapshot · 13 Dec 2026','市政资料快照 · 2026 年 12 月 13 日')}</p>
   <div class="tools actionRow">${r.eligible&&!plan?`<button class="primary" id="confirm" data-session="${s.id}">${t('Verify & add to plan','核实并加入行程')}</button>`:''}
   <button id="check" data-session="${s.id}">${t('Check city data','核对市政数据')}</button></div>
@@ -431,6 +433,7 @@ async function connect(eventId='127757',settings=null){
 }
 document.addEventListener('input',e=>{
   const f=e.target;
+  if(trialMode&&f.id==='file')return;
   if(f.id==='file'){const file=f.files[0];if(file)parseFile(file);f.value='';return}
   if(f.dataset.edge){p.busy[Number(f.dataset.index)][f.dataset.edge]=f.value;lastShift=null;update();return}
   if(f.id==='noBooking'){p.allowReservation=!f.checked;update();return}
@@ -440,6 +443,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('click',e=>{
   const btn=e.target.closest('button');if(!btn)return;
+  if(trialMode&&['import','scan','agent','peer','trace','check','confirm','export','start','allow','direct','tryRead'].includes(btn.id))return;
   if(btn.dataset.remove!==undefined){p.busy.splice(Number(btn.dataset.remove),1);lastShift=null;refresh('#addTime');return}
   if(btn.dataset.detail)return details(lookup(btn.dataset.detail));
   switch(btn.id){

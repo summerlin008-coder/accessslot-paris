@@ -15,7 +15,7 @@ function display(r){
  if(out.multipleAllAges)flags.push('One all-ages tag covers multiple starts. Check the age limit for each performance.');
  const el=$('#detail');
  el.innerHTML=`<div class="spread"><h2 tabindex="-1">Event ${r.id}</h2><a href="${escape(r.url)}" target="_blank" rel="noreferrer">City listing ↗</a></div>
- <p>${escape(name(r))}</p><small>Source audience · ${escape(r.audience||'Unspecified')}</small>
+ <p>${escape(name(r))}</p><p><a class="action" href="../city/?event=${r.id}">Check times &amp; plan</a></p><small>Source audience · ${escape(r.audience||'Unspecified')}</small>
  <h3>Raw starts on 23 January</h3><p>${r.starts.map(x=>escape(x.slice(11,16)+' UTC'+x.slice(-6))).join('　/　')}</p>
  <ul>${flags.map(x=>'<li>'+x+'</li>').join('')}</ul>
  <p class="fine">These are review prompts. A source field alone cannot establish suitability.</p>
