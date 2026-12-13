@@ -40,3 +40,7 @@ Final self-review for the working demonstration, using a 100-point internal chec
 - Interaction 94. Clear time and age decisions 29/30, mobile navigation 23/25, error recovery 24/25, language and accessibility 18/20. Some remote and recorded diagnostic messages remain in English, and the workflow has no independent assistive-technology audit.
 
 The public partner checker is a technical preflight. Competition acceptance and the official first-stage result require the organizer's own process.
+
+## V5.0.1 · Retry the selected performance
+
+The expanded test found a real problem with a two-performance listing. Retrying a failed check for 20:00 opened the first performance at 18:30. Keep the selected slot ID alongside the event-level result. Also keep an empty age field blank and use the blocked state on the mobile result shortcut. The expanded isolated suite passed all 28 scenarios, including refusal, city failures, retry identity, start-time cutoffs, navigation and bilingual layouts. The saved demonstration's successful desktop path is unchanged.
