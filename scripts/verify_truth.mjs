@@ -19,7 +19,7 @@ async function scan(p){
     placeholder:/\blorem\s+ipsum\b|\bfake[_]tx\b|\bT[B]D\b/i
   }))if(re.test(s))fail(p,kind);
 }
-for(const dir of ['public','scripts','tests','docs','README.md','NOTICE.md','.env.example'])await scan(dir);
+for(const dir of ['public','scripts','integration','tests','docs','README.md','NOTICE.md','.env.example'])await scan(dir);
 const provenance=await read('docs/data.md');
 assert.match(provenance,/Open Database License/);
 const peer=await json('public/partner/events.json');
@@ -38,3 +38,13 @@ for(const dir of ['public/','public/partner/']){
  assert.ok(m.actions.module&&m.actions.agentTools.length);
 }
 console.log(count+' release files scanned. Evidence, partner digests and real model configuration checked.');
+const dayPlan=await json('public/city/data.json'),reviewIndex=await json('public/listing/index.json');
+assert.deepEqual([...new Set(dayPlan.sessions.map(s=>s.eventId))].sort(),reviewIndex.rows.map(s=>s.id).sort());
+assert.equal(dayPlan.summary.eligibleSlots,dayPlan.sessions.filter(s=>s.ready).length);
+for (const s of dayPlan.sessions) {
+ const proof=dayPlan.records[s.eventId];
+ assert.ok(proof.pageMatch&&proof.calendarText&&proof.digest.length===64);
+ assert.equal(s.ready,s.gaps.length===0);
+ assert.ok(!s.ready||s.end>s.start&&s.endUtc>s.startUtc);
+ assert.match(s.sourceUrl,/^https:\/\/www\.paris\.fr\/evenements\//);
+}
