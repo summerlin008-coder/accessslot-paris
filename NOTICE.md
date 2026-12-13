@@ -7,3 +7,5 @@ The bundled browser runtime and build helpers come from [Cognizant AI Lab](https
 AccessSlot Paris is an independent competition project. City venues do not operate the planner or its partner site. Original interface, artwork and application code remain subject to their author's rights.
 
 The [Listing desk index](public/listing/index.json) contains information from Ville de Paris and is available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). See [screening methods and selection](docs/listings.md).
+
+The [city planner publication](public/city/data.json), timing and admission annotations derive from Ville de Paris, Que Faire à Paris ? and are available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). See [audience review](docs/audience.md) and [calendar reconciliation](scripts/city-time.mjs).
