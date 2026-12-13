@@ -1,8 +1,11 @@
-import { CATALOG as data, DEFAULTS, evaluate, calendar, verifyEvent } from './engine/schedule.js';
+import { CATALOG as data, DEFAULTS, calendar, verifyEvent } from './engine/schedule.js';
+import {evaluatePlan,analyzePlan,parseBusyICS,MAX_BUSY,MAX_ICS_BYTES} from './engine/planning.js';
 const $=s=>document.querySelector(s), sheet=$('#sheet'), sessions=data.sessions;
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-let modalSlot=null;
-let zh=false,p={...DEFAULTS}, plan=null, audit=null, controller, restoreFocus;
+let modalSlot=null, lastShift=null, proposal=null, imported=null, stageImport=0, batch=null;
+const initial=()=>({...DEFAULTS,allowReservation:true,busy:[{start:DEFAULTS.busyStart,end:DEFAULTS.busyEnd}]});
+const timeId=(i,k)=>'busy'+(k==='start'?'Start':'End')+(i||'');
+let zh=false,p=initial(), plan=null, audit=null, controller, restoreFocus;
 const status=new Map(), t=(en,cn)=>zh?cn:en, label=s=>zh?s.titleZh:s.title, age=s=>s.minAge+(s.maxAge===null?'+':'–'+s.maxAge);
 const link=(url,txt)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(txt)} ↗</a>`;
 const book=s=>s.bookingRequired?t('Reservation required','需预约'):t('Reservation recommended','建议预约');
@@ -12,7 +15,7 @@ const clock=v=>new Date(v).toLocaleTimeString('en-GB',{timeZone:'Europe/Paris'})
 const allFor=id=>sessions.filter(s=>s.eventId===id);
 const num=time=>Number(time.slice(0,2))*60+Number(time.slice(3));
 function outcome(s){
-  const result=evaluate(s,p);
+  const result=evaluatePlan(s,p);
   const live=status.get(s.eventId);
   if(live&&!live.ok){
     result.eligible=false;
@@ -21,31 +24,91 @@ function outcome(s){
   return result;
 }
 function why(s,r=outcome(s)){
+  if(r.eligible&&r.gapMinutes===null)return t('No time conflict · ','无日程冲突 · ')+(s.childOnly?t('Children '+age(s)+' with an adult',age(s)+' 岁儿童须有成人陪同'):t('Ages '+age(s),age(s)+' 岁'));
   if(r.eligible&&s.childOnly)return t(`${r.gapMinutes} min clear · Children ${age(s)} with an adult`,`空档 ${r.gapMinutes} 分钟 · ${age(s)} 岁儿童须有成人陪同`);
   if(r.eligible)return t(`${r.gapMinutes} min clear · Ages ${age(s)}`,`空档 ${r.gapMinutes} 分钟 · ${age(s)} 岁`);
-  const text={overlap:`与日程冲突 ${r.overlapMinutes} 分钟`,buffer:`仅有 ${r.gapMinutes} 分钟，需 ${p.bufferMinutes} 分钟`,age:`仅限 ${age(s)} 岁`,pmr:'活动页标注不支持行动不便者进入',pmr_unknown:'行动便利性未知',sign_language:'无手语接待',sign_language_unknown:'手语接待未知',child_required:`仅限 ${age(s)} 岁儿童及陪同成人`,invalid:'请检查当天时段、间隔和年龄',expired:'场次已开始',source:'请重新核查市政资料'};
+  const text={booking:'此场次要求预约',overlap:`与日程冲突 ${r.overlapMinutes} 分钟`,buffer:`仅有 ${r.gapMinutes} 分钟，需 ${p.bufferMinutes} 分钟`,age:`仅限 ${age(s)} 岁`,pmr:'活动页标注不支持行动不便者进入',pmr_unknown:'行动便利性未知',sign_language:'无手语接待',sign_language_unknown:'手语接待未知',child_required:`仅限 ${age(s)} 岁儿童及陪同成人`,invalid:'请检查当天时段、间隔和年龄',expired:'场次已开始',source:'请重新核查市政资料'};
   return r.reasons.map(x=>(zh&&text[x.code])||x.message).join(' · ');
 }
 function field(id,en,cn,type='number',attrs=''){
   return `<label>${t(en,cn)}<input type="${type}" id="${id}" value="${Number.isNaN(p[id])?'':p[id]??''}" required ${attrs}></label>`;
+}
+function hours(){
+ const manual=p.busy.filter(x=>!x.locked),fixed=p.busy.filter(x=>x.locked);
+ const field=(item,i,k)=>`<label>${k==='start'?t('Busy from','已有安排开始'):t('Until','结束')}<input type="time" id="${timeId(i,k)}" data-edge="${k}" data-index="${i}" aria-label="${t('Busy window ','已有安排 ')+(i+1)+' '+k}" value="${esc(item[k])}"></label>`;
+ return `<div class="periods">${manual.map((item,i)=>`<div class="editTime">${field(item,i,'start')}${field(item,i,'end')}<button data-remove="${i}" aria-label="${t('Remove busy time ','移除时段 ')+(i+1)}" class="text">×</button></div>`).join('')}
+ ${fixed.length?`<div class="fixed"><div class="spread"><b>${t('Imported · Locked','已导入 · 锁定')} (${fixed.length})</b><button class="text" id="clearImport">${t('Clear','清除')}</button></div><div>${fixed.map(x=>x.start+'–'+x.end).join(' · ')}</div></div>`:''}
+ ${!p.busy.length?`<p>${t('No busy times','没有已有安排')}</p>`:''}</div>
+ <div class="spread timeTools">${manual.length<5&&p.busy.length<MAX_BUSY?`<button class="text" id="addTime">＋ ${t('Busy time','时段')}</button>`:''}<button class="text" id="import">${t('Import calendar','导入日历')}</button></div>`;
 }
 function controls(){
   return `<div class="spread"><h2>${t('Your evening','你的晚间安排')}</h2><button class="text" id="reset">${t('Reset','重置')}</button></div>
   <div class="switch"><button id="solo" aria-pressed="${p.childAge===null}">${t('Solo adult','成人独自前往')}</button>
   <button id="family" aria-pressed="${p.childAge!==null}">${t('With a child','带孩子同行')}</button></div><button class="jump" id="jump"></button>
   <div class="pair">${field('adultAge','Adult age','成人年龄','number','min="18" max="125"')}
-  ${p.childAge!==null?field('childAge','Child age','孩子年龄','number','min="0" max="17"'):'<div class="muted">'+t('Ages 18–125','18–125 岁')+'</div>'}</div>
-  <div class="group"><div class="pair">${field('busyStart','Busy from','已有安排开始','time')}${field('busyEnd','Until','结束','time')}</div>
-  <label style="margin-top:10px">${t('Time needed between plans','所需间隔')}<select id="bufferMinutes">${[0,10,15,20,30,45,60,90,120].map(n=>`<option value="${n}" ${p.bufferMinutes===n?'selected':''}>${n} ${t('minutes','分钟')}</option>`).join('')}</select></label></div>
-  <div class="group"><b>${t('Required at the venue','场馆必须提供')}</b>
+  ${p.childAge!==null?field('childAge','Child age','孩子年龄','number','min="0" max="17"'):'<div class="muted">'+t('One visitor','一位访客')+'</div>'}</div>
+  <div class="group">${hours()}
+  <label class="buffer">${t('Time between plans','所需间隔')}<select id="bufferMinutes">${[0,10,15,20,30,45,60,90,120].map(n=>`<option value="${n}" ${p.bufferMinutes===n?'selected':''}>${n} ${t('minutes','分钟')}</option>`).join('')}</select></label></div>
+  <div class="group"><b>${t('Must have','必要条件')}</b>
   <label class="tick"><input type="checkbox" id="pmr" ${p.pmr?'checked':''}>${t('Reduced-mobility access','行动不便者可进入')}</label>
-  <label class="tick"><input type="checkbox" id="signLanguage" ${p.signLanguage?'checked':''}>${t('Sign language reception','手语接待')}</label></div>
-  <p class="fine group">${t('Your ages and plans stay in this tab. Travel time is your estimate.','年龄和日程仅保存在本标签页。交通用时由你估算。')}</p>`;
+  <label class="tick"><input type="checkbox" id="signLanguage" ${p.signLanguage?'checked':''}>${t('Sign language reception','手语接待')}</label>
+  <label class="tick"><input type="checkbox" id="noBooking" ${!p.allowReservation?'checked':''}>${t('Reservation optional','不强制预约')}</label></div>
+  <p class="fine group">${t('Ages and busy times stay in this tab. You decide how much travel time you need.','年龄及忙闲信息仅留在此页。交通用时由你估算。')}</p>`;
+}
+function refresh(target){
+ $('aside').innerHTML=controls();update();
+ if(target)($(target)||$('#jump'))?.focus({preventScroll:true});
+}
+function importBusy(){
+ imported=null;
+ modal(t('Read busy times privately','在本机读取忙闲'),`<p>${t('Select a calendar file for 23 January. The browser keeps only busy times in Paris. Titles, locations and filenames stay out of the plan.','选择包括 1 月 23 日的日历文件。浏览器仅保留换算至巴黎的占用时段，标题、地点和文件名不进入行程。')}</p>
+ <div class="tools"><button id="choose">${t('Open .ics file','打开 .ics 文件')}</button><button id="sample" class="primary">${t('Try sample calendar','试用示例日历')}</button></div>
+ <input id="file" type="file" accept=".ics,text/calendar" hidden>
+ <p class="fine">${t('One-off events up to 1 MB. Recurrences and embedded timezone definitions stop the import. Use a single-event UTC export if needed.','仅支持单次事件，文件上限 1 MB。遇到重复事件或内嵌时区定义将停止导入，可改用 UTC 单次事件。')}</p>
+ <div id="importResult" role="status"></div><p>${link('./engine/example.ics',t('Synthetic sample file','合成示例文件'))}</p>`);
+}
+async function parseFile(file=null){
+ const area=$('#importResult'),id=++stageImport;
+ imported=null;
+ area.textContent=t('Reading…','读取中…');
+ try{
+   if(file?.size>MAX_ICS_BYTES)throw Error(t('File exceeds 1 MB.','文件超过 1 MB。'));
+   const source=file||await fetch('./engine/example.ics',{credentials:'omit'});
+   if(!file&&!source.ok)throw Error('Sample unavailable. Retry.');
+   const bytes=await source.arrayBuffer();
+   const parsed=parseBusyICS(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+   if(id!==stageImport||!area.isConnected)return;
+   if(!parsed.busy.length)throw Error(t('No busy time on this date. Nothing changed.','当日无已占用时间。未做更改。'));
+   if(parsed.busy.length+p.busy.length>MAX_BUSY)throw Error(t('Too many intervals. Clear earlier imports.','时段过多。请先清除以往导入。'));
+   imported=parsed.busy;
+   area.innerHTML=`<div class="note"><b>${file?t('Your file','你的文件'):t('Synthetic example','合成示例')} · ${t('Paris time','巴黎时间')}</b>
+   <p class="lockedTimes">${imported.map(b=>b.start+'–'+b.end).join(' · ')}</p>
+   <p>${parsed.total} ${t('events read','条记录')} · ${parsed.ignored} ${t('skipped','条跳过')}</p>
+   <p class="fine">${t('Cancelled, transparent and out-of-day events do not block time. Imported times are locked. Existing blocks stay in place.','取消、透明、当日以外的事件不占时段。导入后锁定，不覆盖原有安排。')}</p></div>
+   <button class="primary" id="useBusy">${t('Add locked time','加入锁定时段')}</button>`;
+ }catch(e){
+  if(id===stageImport&&area.isConnected)area.innerHTML=`<p class="no">${esc(e.message)} ${t('No data imported.','没有导入数据。')}</p>`;
+ }
+}
+function suggest(){
+ return analyzePlan(p,{blockedEventIds:[...status].filter(([,v])=>!v.ok).map(([id])=>id)}).changes;
+}
+function previewChange(){
+ proposal=suggest()[0];if(!proposal)return update();
+ const {index,edge,session:s,from,to,after,before,minutes}=proposal;
+ modal(t('Preview a time change','预览时间调整'),`<p>${label(s)} · ${s.start}–${s.end}<br>${s.venue}</p>
+ <div class="timeMove"><span>${t('Busy time ','手动时段 ')}${index+1} · ${edge==='end'?t('Finish earlier','提前结束'):t('Start later','推迟开始')}</span>
+ <div><s>${from}</s>　<b>${to}</b></div></div>
+ <p>${t('The smallest change to one editable boundary is '+minutes+' minutes.','一个可编辑端点的最小改动量为 '+minutes+' 分钟。')}</p>
+ <dl><dt>${t('Nearest gap','最短空档')}</dt><dd>${before.gapMinutes} → ${after.gapMinutes} min</dd><dt>${t('Time required','所需间隔')}</dt><dd>${p.bufferMinutes} min</dd>
+ <dt>${t('Ages and access','年龄与无障碍要求')}</dt><dd>${t('Unchanged','保留')}</dd><dt>${t('Imported blocks','导入时段')}</dt><dd>${t('Unchanged','保留')}</dd></dl>
+ <p class="fine">${t('Only the example in this tab will change. Decide whether the change is possible before planning a visit. Your calendar file will stay untouched.','只调整当前标签页的假设，出行前请确认能否调整。不会改写原日历文件。')}</p>
+ <div class="tools"><button id="applyChange" class="primary">${t('Try this change','试用此调整')}</button><button id="keep">${t('Keep my times','保留原时间')}</button></div>`);
 }
 function render(){
   document.documentElement.lang=zh?'zh-CN':'en';
   $('#app').innerHTML=`<div class="wrap"><header><div class="brand"><img src="book.svg" alt=""><span>AccessSlot <em>Paris</em></span></div>
-  <div class="tools"><button id="privacy" class="text">${t('How it works','如何使用')}</button><button class="text" id="lang">${t('中文','English')}</button></div></header>
+  <div class="tools"><a class="deskLink" href="./listing/" target="_blank" rel="noopener">${t('Listing desk','活动筛查台')} ↗</a><button id="privacy" class="text">${t('How it works','如何使用')}</button><button class="text" id="lang">${t('中文','English')}</button></div></header>
   <section class="hero"><p class="date">${t('Saturday, 23 January 2027 · Paris time','2027 年 1 月 23 日，周六 · 巴黎时间')}</p><h1>${t('Reading Night in Paris','巴黎阅读之夜')}</h1>
   <p>${t('Find a library session that fits your time, age and access needs.','按时间、年龄和无障碍需求，找到合适的图书馆场次。')}</p></section>
   <main><aside>${controls()}</aside><section id="planner" aria-label="${t('Session results','场次核对结果')}"></section></main>
@@ -53,45 +116,48 @@ function render(){
   ${link(data.dataset,t('Source dataset','原始数据'))} ${link('engine/catalog.json',t('Reviewed data','已核实资料'))} ${link(data.license,'ODbL 1.0')} ${link('agent-manifest.json',t('Agent manifest','代理清单'))}<button id="how" class="text">${t('Privacy & method','隐私与核查方法')}</button></footer></div>`;
   update();
 }
-function track(a,b,css,text){
-  a=Math.max(1080,a);b=Math.min(1260,b);
+function track(a,b,css,text=''){
+  a=Math.max(1080,a);b=Math.min(1320,b);
   if(!(b>a))return '';
-  return `<div class="bar ${css}" title="${esc(text)}" style="left:${(a-1080)/1.8}%;width:${(b-a)/1.8}%">${b-a>=24?text:''}</div>`;
+  return `<span class="band ${css}" style="left:${(a-1080)/2.4}%;width:${(b-a)/2.4}%">${b-a>=30?text:''}</span>`;
+}
+function busyBands(){
+ const parts=p.busy.map(b=>[num(b.start),num(b.end),b.locked]).filter(([a,b])=>a<b);
+ const gaps=parts.map(([a,b])=>track(a-p.bufferMinutes,a,'space')+track(b,b+p.bufferMinutes,'space')).join('');
+ return gaps+parts.map(([a,b,locked])=>track(a,b,'busy',locked?t('Locked','锁定'):t('Busy','已占用'))).join('');
 }
 function diagram(){
-  const a=num(p.busyStart),b=num(p.busyEnd),gap=p.bufferMinutes;
-  return `<div class="chart"><div class="axis">${['18:00','18:30','19:00','19:30','20:00','20:30','21:00'].map(v=>'<span>'+v+'</span>').join('')}</div>
-  <div aria-hidden="true"><div class="track">${a<b?track(a-gap,a,'space',t('Buffer','缓冲'))+track(a,b,'busy',t('Busy','已有安排'))+track(b,b+gap,'space',t('Buffer','缓冲')):''}</div>
-  <div class="track">${sessions.slice(0,2).map(s=>track(num(s.start),num(s.end),outcome(s).eligible?'yes':'no',s.start+' '+(outcome(s).eligible?'✓':'×'))).join('')}</div></div>
-  <p class="fine" style="margin-top:7px">${t('Busy','已有安排')} ${esc(p.busyStart)}–${esc(p.busyEnd)} · ${p.bufferMinutes} ${t('min on either side','分钟前后缓冲')} · CET</p></div>`;
+ return `<div class="scale" aria-hidden="true"><b>${t('Programme','活动清单')}</b><div class="ruler">${['18','19','20','21','22'].map(x=>'<span>'+x+':00</span>').join('')}</div><b>${t('Your result','核查结果')}</b></div>
+ <div class="timeRow"><span>${t('Your calendar','你的日历')}</span><div class="lane" aria-hidden="true">${busyBands()}</div><span class="fine">${p.bufferMinutes} ${t('min buffer','分钟间隔')}</span></div>`;
 }
+const shortName=s=>s.venue.replace(/^Bibliothèque |^Médiathèque /,'');
 function line(s){
-  const r=outcome(s);
-  return `<article class="spread listing"><div><div class="row"><b class="time">${s.start}–${s.end}</b><h3>${label(s)}</h3></div>
-  ${s.eventId!=='127757'?'<p class="muted">'+s.venue+'</p>':''}<p class="${r.eligible?'yes':'no'}">${r.eligible?'✓ ':'× '}${esc(why(s,r))}</p></div>
-  <button data-detail="${s.id}" aria-label="${s.start} ${label(s)} ${t('details','详情')}">${t('Details','详情')}</button></article>`;
+ const r=outcome(s),a=num(s.start),b=num(s.end);
+ const cuts=p.busy.flatMap(x=>num(x.start)<num(x.end)?[track(Math.max(a,num(x.start)),Math.min(b,num(x.end)),'cut')]:[]).join('');
+ const first=r.reasons[0]?.code;
+ const compact={buffer:t('Short by '+(p.bufferMinutes-r.gapMinutes)+' min','还差 '+(p.bufferMinutes-r.gapMinutes)+' 分钟'),age:t('Ages ','年龄 ')+age(s),overlap:t(r.overlapMinutes+' min clash','冲突 '+r.overlapMinutes+' 分钟'),pmr:t('Mobility access','行动条件不符'),sign_language:t('No sign support','不提供手语'),sign_language_unknown:t('Sign language?','手语未知'),child_required:t('Child needed','须儿童同行'),source:t('Check source','资料待查'),invalid:t('Check inputs','输入待核'),expired:t('Started','已开始'),booking:t('Must reserve','须预约')};
+ const verdict=r.eligible?t('Fits','符合')+(r.gapMinutes===null?'':' · '+r.gapMinutes+' min'):compact[first]||t('Check','核对');
+ return `<article class="listing ${r.eligible?'fits':''}"><div class="identity"><h3>${esc(label(s))}</h3><span>${esc(shortName(s))}</span></div>
+ <div class="timeBox"><div class="lane" aria-hidden="true">${track(a,b,r.eligible?'slot good':first==='buffer'?'slot amber':'slot locked')+cuts}</div>
+ <span class="slotTime" style="--mid:${Math.min(84,Math.max(16,((a+b)/2-1080)/2.4))}%">${s.start}–${s.end}</span></div>
+ <button data-detail="${s.id}" aria-label="${s.start} ${esc(label(s))} · ${esc(why(s,r))}"><span class="${r.eligible?'yes':first==='buffer'?'warn':'no'}">${r.eligible?'✓ ':''}${esc(verdict)}</span><span class="chev" aria-hidden="true">›</span></button>
+ <p class="rowReason">${esc(why(s,r))}</p></article>`;
 }
 function alternatives(){
-  const valid=s=>outcome(s);
-  const candidates=sessions.flatMap(s=>{
-    const r=valid(s);
-    if(r.reasons.length!==1||r.reasons[0].code!=='buffer'||num(s.start)<num(p.busyEnd))return [];
-    const end=num(s.start)-p.bufferMinutes;
-    const time=n=>String(n).padStart(2,'0');
-    const busyEnd=time(Math.floor(end/60))+':'+time(end%60);
-    if(!evaluate(s,{...p,busyEnd}).eligible)return [];
-    return [{s,busyEnd,delta:num(p.busyEnd)-end}];
-  }).sort((a,b)=>a.delta-b.delta);
-  const best=candidates[0];
-  if(!best)return '';
-  return `<details class="alternative"><summary>${t('What if I finish '+best.delta+' minutes earlier?','如果能提前 '+best.delta+' 分钟结束呢？')}</summary>
-  <p>${best.s.venue} · ${best.s.start} · ${label(best.s)}</p>
-  <p>${t('Finishing by '+best.busyEnd+' would preserve your '+p.bufferMinutes+' min buffer and all access requirements. Your times are unchanged.','若 '+best.busyEnd+' 前结束，可保留 '+p.bufferMinutes+' 分钟间隔与所有无障碍要求。当前设置未变。')}</p>
-  <button data-detail="${best.s.id}">${t('See current constraint','查看当前限制')}</button></details>`;
+ const c=suggest()[0];
+ if(!c)return `<p class="fine">${t('No single edit within 30 minutes preserves all requirements.','30 分钟内调整单个端点不足以满足全部要求。')}</p>`;
+ return `<div class="recommend"><div><b>${t('One change could work','一处调整即可')} · ${c.minutes} ${t('min','分钟')}</b>
+ <p>${t('Busy time ','手动时段 ')}${c.index+1} ${c.edge==='end'?t('ends at ','提前结束于 '):t('starts at ','推迟开始于 ')}${c.to} · ${c.session.start} ${label(c.session)}</p></div>
+ <button id="previewChange">${t('Preview change','预览调整')}</button></div>
+ <details class="alternative"><summary>${t('Why this change?','为什么这样调整？')}</summary>
+ <p>${c.session.venue} · ${c.to} · ${t('Preserves your buffer, ages, locked events and access needs.','所有年龄、时间间隔、锁定时段和无障碍要求保持不变。')}</p>
+ <button data-detail="${c.session.id}">${t('See current constraint','查看当前限制')}</button></details>`;
 }
 function decision(){
+  const invalid=outcome(sessions[0]).reasons.some(x=>x.code==='invalid');
+  if(invalid&&!plan)return `<div class="verdict none"><h3>${t('Check your inputs','请核查输入')}</h3><p>${t('Use valid ages and a start earlier than each end time.','年龄需有效，时段开始须早于结束。')}</p></div>`;
   const failed=sessions.find(s=>status.has(s.eventId)&&!status.get(s.eventId).ok);
-  if(failed&&!plan){
+  if(failed&&!plan&&!sessions.some(s=>outcome(s).eligible)){
     const issue=status.get(failed.eventId);
     return `<div class="verdict none"><h3>${t('City check needs attention','市政资料待复核')} · ${failed.venue}</h3><p>${esc(issue.message)}</p>
     <p class="fine">${t('Saving is paused for this listing. Other libraries can still be reviewed in Details.','此活动暂停保存。其他图书馆仍可通过详情核对。')}</p>
@@ -106,20 +172,20 @@ function decision(){
   }
   const fit=sessions.filter(s=>outcome(s).eligible),best=fit[0];
   return best?`<div class="verdict spread"><div><h3>${best.start} ${t('fits','符合条件')} · ${label(best)}</h3>
-    <p>${best.eventId==='127757'?t('Free entry', '免费入场'):best.venue} · ${book(best)}</p></div>
+    <p>${best.eventId==='127757'?t('Georges Brassens','乔治·布拉桑馆'):best.venue} · ${book(best)}</p></div>
     <button class="primary" id="review" data-detail="${best.id}">${t('Review session','核对场次')}</button></div>`:
     `<div class="verdict none"><h3>${t('None of these five sessions fits','这五场均不符合条件')}</h3><p>${t('Your plan stays empty. Check the reasons below.','未添加任何行程。请查看下方原因。')}</p>${alternatives()}</div>`;
 }
 function update(){
-  const expanded=$('#more')?.open||sessions.slice(2).some(s=>outcome(s).eligible);
-  $('#planner').innerHTML=`<div class="spread"><div><h2>Bibliothèque Georges Brassens</h2>
-    <p class="muted">${t('14th arrondissement · Different ages for each reading','巴黎十四区 · 两场年龄要求不同')} · ${link(sessions[0].sourceUrl,t('City listing','活动原文'))}</p></div></div>
-    ${diagram()}<div class="tools"><button id="peer">${t('Check partner site','核对合作站资料')}</button>
-    <button id="agent">${t('Run with agents','使用代理核查')}</button><button class="text" id="trace">${t('See a recorded run','查看实测记录')}</button><span class="fine">${t('Snapshot · 13 Dec 2026','快照 · 2026 年 12 月 13 日')}</span></div>
-    <div id="receipt" role="status">${audit||''}</div>${decision()}
-    <div class="spread"><h3>${t('At Georges Brassens','乔治·布拉桑馆的场次')}</h3><span class="fine">${t('Local rules · No ticket inventory','本地规则 · 不含余票')}</span></div>
-    ${sessions.slice(0,2).map(line).join('')}
-    <details id="more" ${expanded?'open':''}><summary>${t('Three more libraries','另外三家图书馆')} · ${sessions.slice(2).filter(s=>outcome(s).eligible).length} ${t('matched','场符合')}</summary>${sessions.slice(2).map(line).join('')}</details>`;
+  const hits=sessions.filter(s=>outcome(s).eligible).length;
+  $('#planner').innerHTML=`<div class="spread boardHeading"><div><h2>${t('Five sessions, four libraries','四家图书馆，五个场次')}</h2>
+  <p class="muted">${t('Paris time · City snapshot from 13 Dec 2026','巴黎时间 · 市政快照 · 2026 年 12 月 13 日')}</p></div>
+  <button id="agent">${t('Run with agents','使用代理核查')}</button></div>
+  <div id="receipt" role="status">${audit||''}</div>
+  ${lastShift?`<div class="undoShift"><span>${t('Local trial','本地假设')} · ${lastShift.from} → ${lastShift.to}</span><button id="revertShift" class="text">${t('Restore times','还原时间')}</button></div>`:''}${decision()}
+  <div class="board">${diagram()}${sessions.slice(0,2).map(line).join('')}
+  <details id="more" open><summary>${t('Other libraries','其他图书馆')} · ${sessions.slice(2).filter(s=>outcome(s).eligible).length} ${t('matched','场符合')}</summary>${sessions.slice(2).map(line).join('')}</details></div>
+  <div class="tools under"><button class="text" id="peer">${t('Read Brassens only','只查乔治·布拉桑馆')}</button><button class="text" id="trace">${t('See a recorded run','查看代理记录')}</button><span class="fine">${t('Local rules · No ticket inventory','本地核查 · 不含余票')}</span></div>`;
   $('#announce').textContent=$('.verdict').innerText;
   $('#jump').classList.toggle('none',$('.verdict').classList.contains('none'));
   $('#jump').textContent=$('.verdict h3').textContent+' ↓';
@@ -146,6 +212,7 @@ async function showTrace(){
 }
 let pending;
 function closeModal(){
+  stageImport++; imported=null; proposal=null;
   const interrupted=Boolean(controller);
   if(pending) pending(false);
   pending=null;
@@ -259,18 +326,41 @@ async function connect(eventId='127757',settings=null){
 }
 document.addEventListener('input',e=>{
   const f=e.target;
+  if(f.id==='file'){const file=f.files[0];if(file)parseFile(file);f.value='';return}
+  if(f.dataset.edge){p.busy[Number(f.dataset.index)][f.dataset.edge]=f.value;lastShift=null;update();return}
+  if(f.id==='noBooking'){p.allowReservation=!f.checked;update();return}
   if(!Object.hasOwn(DEFAULTS,f.id))return;
   p[f.id]=f.type==='checkbox'?f.checked:f.type==='time'?f.value:f.value===''?NaN:Number(f.value);
   update();
 });
 document.addEventListener('click',e=>{
   const btn=e.target.closest('button');if(!btn)return;
+  if(btn.dataset.remove!==undefined){p.busy.splice(Number(btn.dataset.remove),1);lastShift=null;refresh('#addTime');return}
   if(btn.dataset.detail)return details(lookup(btn.dataset.detail));
   switch(btn.id){
     case 'close':case 'stop':closeModal();break;
     case 'solo':case 'family':case 'reset':
-      if(btn.id==='reset')p={...DEFAULTS};else p.childAge=btn.id==='solo'?null:(p.childAge??8);
-      $('aside').innerHTML=controls();update();$('#'+btn.id).focus({preventScroll:true});break;
+      if(btn.id==='reset'){p=initial();lastShift=null}else p.childAge=btn.id==='solo'?null:(p.childAge??8);
+      refresh('#'+btn.id);break;
+    case 'addTime':{
+      const index=p.busy.filter(b=>!b.locked).length;
+      if(index<5&&p.busy.length<MAX_BUSY){p.busy.splice(index,0,{start:'',end:''});lastShift=null;refresh('#'+timeId(index,'start'))}break;
+    }
+    case 'clearImport':p.busy=p.busy.filter(x=>!x.locked);lastShift=null;refresh('#import');break;
+    case 'import':importBusy();break;
+    case 'choose':$('#file').click();break;
+    case 'sample':parseFile();break;
+    case 'useBusy':if(imported){p.busy.push(...imported);lastShift=null;closeModal();refresh('#import')}break;
+    case 'previewChange':previewChange();break;
+    case 'keep':closeModal();break;
+    case 'applyChange':{
+      const check=suggest()[0];
+      if(proposal&&check&&check.session.id===proposal.session.id&&check.to===proposal.to){
+        lastShift={busy:p.busy,from:check.from,to:check.to};p.busy=check.busy;
+        closeModal();refresh('#review');
+      }else{closeModal();update()}break;
+    }
+    case 'revertShift':if(lastShift){p.busy=lastShift.busy;lastShift=null;refresh('#previewChange')}break;
     case 'jump':$('#planner').scrollIntoView();($('#review')||$('#peer')).focus({preventScroll:true});break;
     case 'lang':zh=!zh;audit=null;render();$('#lang').focus();break;
     case 'peer':connect();break;
