@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Connect to AccessSlot Paris</title><link rel="icon" href="../book.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="connect.css"><script type="module" src="view.mjs"></script>
+</head>
+<body><div class="wrap"><header><a class="brand" href="../"><img src="../book.svg" alt=""><span>AccessSlot <em>Paris</em></span></a><a href="../city/">Day planner</a></header>
+<section class="hero"><p class="date">Developer guide · 23 January programme</p><h1>Check a listing from another app</h1><p>Read public time and access information without a visitor profile.</p></section>
+<main><aside><h2>Use the tools offline</h2>
+<p>Download the read-only MCP adapter and the dated Paris snapshots. You need Node 22 or newer. No service account, model or API key is required.</p>
+<a class="action primary" href="../accessslot-mcp.zip" download>Download MCP tools</a>
+<p>Unzip the file, then run these commands in its parent folder. The check starts a temporary local process. The config command prints settings for you to review.</p>
+<pre>cd accessslot-mcp
+node check.mjs
+node config.mjs</pre>
+<p><a href="https://github.com/summerlin008-coder/accessslot-paris/tree/main/integration">Source and setup guide ↗</a></p>
+<h3>For another agent site</h3>
+<p>Load the <a href="../agent-manifest.json">site manifest</a> and use the public bridge. Only the listing inspection is exported through that bridge. The other two tools below are available from the local MCP adapter.</p><p><a href="https://github.com/summerlin008-coder/accessslot-paris/blob/main/scripts/agent-caller.mjs">Browser caller example ↗</a></p></aside>
+<section class="right"><h2>Compare the three reads</h2>
+<p>These are captured results from the packaged server’s local self-test. Each request contains one public event number. A missing access label stays unknown.</p>
+<div class="tools" id="toolmenu"></div>
+<article id="example" aria-live="polite">Reading the example…</article>
+<h2>Link to any reviewed listing</h2>
+<p>Test an event number against the published index. This separate lookup runs in your browser. It does not start an MCP server.</p>
+<div class="tools search"><label for="id">Public event ID<input id="id" inputmode="numeric" maxlength="10" value="127493"></label><button id="read" class="primary">Find a listing</button></div><div id="linkResult" role="status"></div>
+<p class="fine">The source data is a snapshot. Use the planner to compare it with current city records before saving. Reservations are separate.</p>
+</section></main>
+<footer><a href="../listing/">Listing desk</a> <a href="../trial/">Try the usability study</a> <a href="record.json" download>Download captured replies</a> <a href="https://github.com/summerlin008-coder/accessslot-paris/blob/main/docs/integration-mcp.md">Client tests</a>
+<p>Contains information from <a href="https://opendata.paris.fr/explore/assets/que-faire-a-paris-/">Ville de Paris</a> under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p></footer>
+</div></body></html>

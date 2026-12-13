@@ -127,7 +127,7 @@ function render(){
   <p class="storyLead">${t('Can an eight-year-old join the late reading?','8 岁的孩子能听晚场吗？')} <a href="?case=family" target="_blank" rel="noopener">${t('Try the family example','试用亲子案例')} ↗</a></p></section>
   <nav class="mobileNav"><a href="./city/">${t('Plan across Paris','全城规划')}</a><a href="./trial/">${t('User trial','试用反馈')}</a><a href="./listing/">${t('Listing desk','活动筛查台')}</a></nav><main><aside>${controls()}</aside><section id="planner" aria-label="${t('Session results','场次核对结果')}"></section></main>
   <footer><p>${t('Derived from Ville de Paris, Que Faire à Paris ? · Snapshot 13 Dec 2026 · 5 sessions at 4 libraries.','来源为巴黎市活动目录 · 2026 年 12 月 13 日资料 · 4 家图书馆共 5 场。')}</p>
-  ${link('./listing/',t('Listing desk · 121 events','活动筛查台 · 121 条记录'))} ${link(data.dataset,t('Source dataset','原始数据'))} ${link('engine/catalog.json',t('Reviewed data','已核实资料'))} ${link(data.license,'ODbL 1.0')} ${link('agent-manifest.json',t('Agent manifest','代理清单'))}<button id="how" class="text">${t('Privacy & method','隐私与核查方法')}</button></footer></div>`;
+  ${link('./connect/',t('Use in another app','其他应用接入'))} ${link('./listing/',t('Listing desk · 121 events','活动筛查台 · 121 条记录'))} ${link(data.dataset,t('Source dataset','原始数据'))} ${link('engine/catalog.json',t('Reviewed data','已核实资料'))} ${link(data.license,'ODbL 1.0')} ${link('agent-manifest.json',t('Agent manifest','代理清单'))}<button id="how" class="text">${t('Privacy & method','隐私与核查方法')}</button></footer></div>`;
   update();
 }
 function track(a,b,css,text=''){

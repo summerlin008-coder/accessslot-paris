@@ -59,3 +59,11 @@ The comparison starts at v5.0.1. A judge could see the timing conflict, yet coul
 The independent retest found additional issues. A combined time and age failure obscured the age limit. A later failed city check left the previous batch green. Cancelling the family example during a slow file read could still apply it. Duplicate imports repeated an existing block. The final implementation prioritizes hard restrictions, clears obsolete results, guards the async import and rejects covered intervals. The filmed path uses a synthetic local calendar. Browser agents run a real local model. The bulk check uses a public action directly.
 
 The unresolved limits are the narrow hand-reviewed event set, lack of ticket inventory and absence of a community accessibility trial. An offline receipt consistency test cannot establish what a remote server actually served. The compounding effects of external hosting and city data changes remain deployment risks.
+
+## V10–V12 · Walk every published record
+
+The original five sessions were a deliberately small demonstration. The screening index had no trusted end-time or admission engine for its other records. The expanded planner now records a disposition for every source listing. [Coverage and reasons](city.md) distinguish 110 eligible listings from 115 eligible time windows. The other 13 windows stay visible with the specific uncertainty.
+
+The isolated browser matrix exercised all 128 slots with captured municipal records. All 115 admitted slots could be added and removed for an appropriate group. Each of the 21 additional confirmations stopped the first attempt. Each of the 13 holds lacked an add action. The tests also covered city errors, a one-month age transition, editing an exhibition visit and the French interface. A group change originally preserved a previous acknowledgement. Invalid time edits could also leave an old opening window ready to save. Both paths now require a fresh decision.
+
+Actual public requests tested the full record comparison and selected itinerary exports separately. The optional user trial excludes automated tests from human feedback. MCP client smoke tests measure compatibility. No user adoption or institutional endorsement is implied.

@@ -1,6 +1,6 @@
 # Listing desk · Public evidence screen
 
-The [listing desk](https://summerlin008-coder.github.io/accessslot-paris/listing/) is a screening tool for teams that publish or consume event schedules. It exposes the same review flags to people and agents. The planner uses the five independently reviewed sessions only.
+The [listing desk](https://summerlin008-coder.github.io/accessslot-paris/listing/) is a screening tool for teams that publish or consume event schedules. It exposes the same review flags to people and agents. The original reading-night flow uses five reviewed sessions. The [city planner](city.md) reconciles the wider index and explains all withheld entries.
 
 ## Reproduce the sample
 

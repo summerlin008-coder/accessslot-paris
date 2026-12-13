@@ -1,4 +1,4 @@
-import {defaults,assess,validate,suggest,calendarFile,mins} from './plan.mjs';
+import {defaults,assess,validate,suggest,calendarFile,mins,allowsVisit,visitInside} from './plan.mjs';
 import {verifyRecords} from './proof.mjs';
 import {parseBusyICS,MAX_ICS_BYTES,MAX_BUSY} from '../engine/busy-calendar.js';
 const $=s=>document.querySelector(s),panel=$('#panel'),root=$('#workspace');
@@ -25,7 +25,7 @@ const labelAge=s=>{
 };
 const booking=s=>({required:t('Booking required','Sur réservation'),recommended:t('Booking advised','Réservation conseillée'),none:t('No booking listed','Sans réservation indiquée'),unknown:t('Check reservation','Réservation à vérifier')})[s.booking];
 const reason=k=>({
- age:t('Outside the age range','Hors tranche d’âge'),adult:t('Adults only','Adultes uniquement'),child:t('Child with adult','Enfant accompagné'),
+ group:t('Reconfirm group','Reconfirmer le groupe'),age:t('Outside the age range','Hors tranche d’âge'),adult:t('Adults only','Adultes uniquement'),child:t('Child with adult','Enfant accompagné'),
  pmr:t('Mobility access unavailable','Accès PMR indisponible'),'pmr?':t('Mobility access unclear','Accès PMR non confirmé'),
  signLanguage:t('No sign reception','Sans accueil en LSF'),'signLanguage?':t('Sign reception unclear','Accueil en LSF non confirmé'),
  deaf:t('Hearing support unavailable','Aide auditive indisponible'),'deaf?':t('Hearing support unclear','Aide auditive non confirmée'),
@@ -36,7 +36,8 @@ const reason=k=>({
  missing:t('City record missing','Fiche introuvable'),verified:t('City record matched','Fiche confirmée')
 })[k]||t('Review required','Vérification requise');
 function assessment(s){
- const result=assess(s,p,selected);
+ const result=assess(selected.find(x=>x.id===s.id)||s,p,selected);
+ if(has(s.id)&&s.requiresConfirmation&&!confirmed.has(s.id)){result.reasons.unshift('group');result.fits=false}
  const proof=checks.get(s.eventId);
  if(proof&&proof.status!=='verified'){result.fits=false;result.reasons.unshift(proof.status)}
  return result;
@@ -64,7 +65,7 @@ function shell(){
  <footer><p>${t('Free Paris listings · City snapshot 13 Dec 2026. Access labels do not establish an accessible route or availability.','Activités gratuites à Paris · Données du 13 décembre 2026. Les mentions d’accessibilité ne garantissent ni le trajet ni les places.')}</p>
  <div class="cityNav"><a href="../">${t('Reading night','Nuit de la lecture')}</a><a href="../trial/${fr?'?lang=fr':''}">${t('User trial','Test utilisateur')}</a>
  <a href="../listing/">${t('Review flags','Fiches à vérifier')}</a><a href="data.json" download>${t('Full catalogue','Catalogue complet')}</a>
- <a href="../accessslot-mcp.zip" download>${t('MCP tools','Outils MCP')}</a>${external('https://github.com/summerlin008-coder/accessslot-paris/tree/main/integration',t('Integration guide','Guide d’intégration'))}</div>
+ <a href="../accessslot-mcp.zip" download>${t('MCP tools','Outils MCP')}</a>${external('../connect/',t('Integration guide','Guide d’intégration'))}</div>
  <p>Ville de Paris · ${external(catalogue.source,'Que Faire à Paris ?')} ${external(catalogue.license,'ODbL 1.0')}</p></footer>`;
  controls();render();
 }
@@ -94,12 +95,13 @@ function visible(){
 }
 function name(s){return s.start+' · '+s.title}
 function row(s){
+ s=selected.find(x=>x.id===s.id)||s;
  const r=assessment(s),picked=has(s.id),fit=r.fits;
  const result=fit?(picked?t('In your day','Ajouté'):s.requiresConfirmation?t('Confirm conditions','Conditions à confirmer'):t('Fits your group','Compatible')):reason(r.reasons[0]);
  return `<article class="event ${fit?(s.requiresConfirmation?'conditional':''):'blocked'}" data-slot="${s.id}">
  <time>${s.start}<small>${t('to ','à ')}${s.end}</small></time>
  <section><h3 lang="fr">${html(s.title)}</h3><p class="where" lang="fr">${html(s.venue)} · ${s.postcode}</p>
- <p>${labelAge(s)} · ${booking(s)}</p>
+ <p>${labelAge(s)} · ${booking(s)}${s.opening?t(' · Personal visit',' · Visite personnelle'):allowsVisit(s)?t(' · Opening hours',' · Horaires'):''}</p>
  <span class="flag ${fit?(s.requiresConfirmation?'warn':''):'no'}">${result}${r.reasons.length>1?' +'+(r.reasons.length-1):''}</span></section>
  <button id="slot-${s.id}" data-open="${s.id}" aria-label="${html(name(s))} · ${result}">${picked?t('View','Voir'):fit?t('Review','Vérifier'):t('Why?','Pourquoi ?')} ›</button></article>`;
 }
@@ -142,6 +144,15 @@ function proofHint(slots){
 }
 function commit(action,text){return `<div class="tools dialogFoot"><button id="commit" data-action="${action}" class="primary">${text}</button>${btn('cancel',t('Cancel','Annuler'))}</div>`}
 function lists(items){return items.length?'<ul>'+items.map(s=>'<li>'+html(s)+'</li>').join('')+'</ul>':''}
+function windowPicker(s,picked){
+ if(picked||!allowsVisit(s))return '';
+ const base=item(s.id);
+ const value=s.opening?s.end:String(Math.min(23,Math.floor(mins(base.start)/60)+1)).padStart(2,'0')+base.start.slice(2);
+ return `<details id="chooseWindow"><summary>${t('Plan a shorter exhibition visit','Prévoir une visite plus courte')}</summary>
+ <p>${t('Choose your own time within the listed hours. Confirm last entry with the venue.','Choisissez votre créneau pendant les heures indiquées. Vérifiez l’heure de dernière entrée auprès du lieu.')} ${base.start}–${base.end}</p>
+ <div class="pair"><label>${t('Arrive','Arrivée')}<input type="time" id="arrive" value="${s.start}"></label><label>${t('Leave','Départ')}<input type="time" id="leave" value="${value}"></label></div>
+ <p id="invalidVisit" class="no" role="alert"></p>${btn('proposeVisit',t('Preview these times','Vérifier cet horaire'))}</details>`;
+}
 function detail(s){
  const r=assess(s,p,selected),stamp=checks.get(s.eventId),picked=has(s.id);
  const info=[[t('Age','Âge'),labelAge(s)],[t('Mobility','Accès PMR'),s.pmr],[t('Sign language reception','Accueil en LSF'),s.signLanguage],[t('Hearing support','Accessibilité auditive'),s.deaf],[t('Visual support','Accessibilité visuelle'),s.blind]];
@@ -151,6 +162,8 @@ function detail(s){
  modal(s.title,`<p><b>${s.start}–${s.end} CET · ${booking(s)}</b></p><p>${html(s.venue)}<br>${html(s.address)}, ${s.postcode} Paris</p>
  <p>${external(s.sourceUrl,t('City programme','Fiche de la Ville'))} · ${s.eventId} ${s.split?'· '+t('Session-specific hours','Horaires par séance'):''}</p>
  ${!r.fits?`<p class="no">${r.reasons.map(reason).join(' · ')}</p>`:''}
+ ${s.opening?`<p class="note">${t('Personal visit within published hours','Visite personnelle pendant les horaires publiés')} · ${s.opening.join('–')}</p>`:''}
+ ${windowPicker(s,picked)}
  ${lists(gaps(s))}${lists(terms(s))}
  <dl>${info.map(([k,v])=>`<dt>${k}</dt><dd>${access(v)}</dd>`).join('')}</dl>
  ${stamp?`<p class="${stamp.status==='verified'?'yes':'no'}">${reason(stamp.status)} · ${fmt(stamp.at)}</p>`:''}
@@ -158,6 +171,12 @@ function detail(s){
  ${r.fits&&(!full||picked)?`${s.requiresConfirmation?`<label class="tick"><input type="checkbox" id="agree">${t('I have checked the conditions above for my group.','J’ai vérifié les conditions ci-dessus pour mon groupe.')}</label>`:''}
  ${proofHint([s])}${commit(picked?'recheck':'add',picked?t('Recheck','Revérifier'):t('Verify & add','Vérifier et ajouter'))}`
  :full&&!picked?' <p>'+t('Eight visits selected. Remove one before adding another.','Huit visites sélectionnées. Retirez-en une avant un ajout.')+'</p>':''}`);
+ const win=$('#chooseWindow');
+ if(win)win.ontoggle=()=>{
+   const save=$('#commit');if(!save||!win.isConnected)return;
+   save.disabled=win.open||!!win.dataset.dirty;
+   if(win.dataset.dirty&&!win.open){win.querySelector('summary').textContent=t('Reopen and preview your edited visit','Rouvrez et vérifiez le créneau modifié')}
+ };
 }
 function displayPlan(action){
  const adding=action==='suggest';
@@ -179,6 +198,7 @@ function allRecords(){
 const fmt=at=>new Date(at).toLocaleTimeString('en-GB',{timeZone:'Europe/Paris'})+' CET';
 async function complete(action){
  if(currentOp||!proposed.length)return;
+ if($('#chooseWindow')?.open||$('#chooseWindow')?.dataset.dirty){$('#invalidVisit').textContent=t('Preview the visit first or close the time option.','Vérifiez le créneau ou fermez cette option.');$('#proposeVisit').focus();return}
  const visits=[...proposed],op=new AbortController();
  const ack=$('#agree')?.checked===true;
  if(action!=='all'&&action!=='export'&&visits.some(v=>v.requiresConfirmation)&&!ack){
@@ -193,7 +213,7 @@ async function complete(action){
   currentOp=null;
   const errors=[...checked].filter(([,v])=>v.status!=='verified');
   for(const [id,record] of checked)checks.set(id,record);
-  lastAudit=t('Last check','Dernière vérification')+' · '+(ids.length-errors.length)+'/'+ids.length+' · '+fmt(new Date());
+  lastAudit=t('Last check','Dernière vérification')+' · '+(action==='all'?t('full catalogue','catalogue entier'):t('selection','sélection'))+' · '+(ids.length-errors.length)+'/'+ids.length+' · '+fmt(new Date());
   if(errors.length||action==='all'){
    render();
    modal(errors.length?t('Some records need review','Fiches à vérifier'):t('All records matched','Toutes les fiches concordent'),`<p>${lastAudit}</p>
@@ -250,6 +270,8 @@ function redraw(id){controls();render();if(id)$('#'+id)?.focus({preventScroll:tr
 document.addEventListener('input',e=>{
  const f=e.target;
  if(f.id==='calendarInput'){parse(f);return}
+ if(['arrive','leave'].includes(f.id)){const win=$('#chooseWindow');win.dataset.dirty='true';if($('#commit'))$('#commit').disabled=true;$('#invalidVisit').textContent=t('Preview these times before adding.','Vérifiez d’abord cet horaire.');return}
+ if(['adultAge','childAge','months'].includes(f.id))confirmed.clear();
  if(f.id==='search'){search=f.value;sample=false}
  else if(f.id==='postcode'){area=f.value;sample=false}
  else if(f.dataset.edge)p.busy[Number(f.dataset.n)][f.dataset.edge]=f.value;
@@ -260,14 +282,19 @@ document.addEventListener('input',e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.mode){mode=b.dataset.mode;page=0;render();$('#'+b.id).focus({preventScroll:true});return}
- if(b.dataset.open){detail(item(b.dataset.open));return}
+ if(b.dataset.open){detail(selected.find(s=>s.id===b.dataset.open)||item(b.dataset.open));return}
  if(b.dataset.delete!==undefined){p.busy.splice(Number(b.dataset.delete),1);redraw('addTime');return}
  switch(b.id){
   case 'locale':fr=!fr;lastAudit='';shell();$('#locale').focus();break;
-  case 'reset':p=defaults();mode='fits';page=0;search=area='';sample=false;menuOpen=false;shell();$('#reset').focus();break;
-  case 'family':case 'solo':p.childAge=b.id==='family'?(p.childAge??8):null;if(b.id==='solo')p.months=0;page=0;redraw(b.id);break;
+  case 'reset':confirmed.clear();p=defaults();mode='fits';page=0;search=area='';sample=false;menuOpen=false;shell();$('#reset').focus();break;
+  case 'family':case 'solo':if((b.id==='solo')!==(p.childAge===null))confirmed.clear();p.childAge=b.id==='family'?(p.childAge??8):null;if(b.id==='solo')p.months=0;page=0;redraw(b.id);break;
   case 'mobileHits':$('#route').scrollIntoView();$('#route').focus({preventScroll:true});break;
   case 'prev':case 'next':page+=b.id==='next'?1:-1;render();$('#summary').focus();break;
+  case 'proposeVisit':{
+   try{detail(visitInside(item(proposed[0].id),$('#arrive').value,$('#leave').value))}
+   catch{$('#invalidVisit').textContent=t('Use increasing times inside opening hours.','Respectez les horaires et l’ordre des heures.')}
+   break;
+  }
   case 'suggest':case 'export':displayPlan(b.id);break;
   case 'verifyAll':case 'retryAll':allRecords();break;
   case 'commit':complete(b.dataset.action);break;

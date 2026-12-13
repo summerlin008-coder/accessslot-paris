@@ -34,6 +34,14 @@ export function suggest(rows,p,locked=[],now=Date.now()){
  }
  return plan;
 }
+// An explicit opt-in for personal visits at selected exhibitions. Fixed performances always keep their full duration.
+const galleries=new Set(['111062','116801','117197','117942','117992','118002','118193','125276','125750','125931','126834','126867','126898','127125','127131','127326','127412','127504','127878','128246','128559','128581','128852','128899','128983']);
+export const allowsVisit=s=>!!s?.ready&&galleries.has(s.eventId)&&!s.bookingRequired;
+export function visitInside(s,start,end){
+ if(!allowsVisit(s)||s.opening||!(mins(s.start)<=mins(start)&&mins(start)<mins(end)&&mins(end)<=mins(s.end)))throw Error('Outside opening window');
+ const iso=time=>new Date(Date.parse(s.startUtc)+(mins(time)-mins(s.start))*60000).toISOString().replace('.000Z','Z');
+ return {...s,start,end,startUtc:iso(start),endUtc:iso(end),opening:[s.start,s.end]};
+}
 const stamp=ms=>new Date(ms).toISOString().replace(/\.\d{3}Z$/,'Z').replaceAll('-','').replaceAll(':','');
 const escape=v=>String(v).replaceAll('\\','\\\\').replace(/[\r\n]+/g,'\\n').replace(/[,;]/g,'\\$&');
 const fold=line=>{
@@ -45,14 +53,14 @@ export function calendarFile(data,visits,p,checked,confirmed,now=Date.now()){
  if(!visits?.length||visits.length>8||new Set(visits.map(s=>s.id)).size!==visits.length)throw Error('Invalid plan');
  const lines=['BEGIN:VCALENDAR','PRODID:-//AccessSlot Paris//Paris day planner//EN','VERSION:2.0','CALSCALE:GREGORIAN'];
  for(const s of [...visits].sort((a,b)=>a.start.localeCompare(b.start))){
-  const saved=data.sessions.find(a=>a.id===s.id);
+  const base=data.sessions.find(a=>a.id===s.id),saved=s.opening?visitInside(base,s.start,s.end):base;
   if(!saved||JSON.stringify(saved)!==JSON.stringify(s)||!assess(s,p,visits,now).fits||s.requiresConfirmation&&!confirmed.has(s.id))throw Error('Session requires review');
   const receipt=checked.get(s.eventId),age=now-Date.parse(receipt?.at);
   if(receipt?.status!=='verified'||!(age>=0&&age<=90000))throw Error('New source check required');
   const terms=s.booking==='none'?'No reservation listed':'Reservation '+s.booking;
   lines.push('BEGIN:VEVENT','UID:'+s.date+'-'+s.id+'@accessslot.invalid','DTSTAMP:'+stamp(now),'DTSTART:'+stamp(s.startUtc),'DTEND:'+stamp(s.endUtc),
    'SUMMARY:'+escape(s.title),'LOCATION:'+escape([s.venue,s.address,s.postcode+' Paris'].join(', ')),
-   'DESCRIPTION:'+escape([s.start+'–'+s.end+' Europe/Paris',terms+'. No booking made. Check with the venue.',...s.conditions,
+   'DESCRIPTION:'+escape([s.start+'–'+s.end+' Europe/Paris'+(s.opening?' · Personal visit within published hours '+s.opening.join('–'):''),terms+'. No booking made. Check with the venue.',...s.conditions,
    'Ville de Paris • Que Faire à Paris ?',data.source,'ODbL 1.0 '+data.license,'Published snapshot '+data.retrievedAt].join('\n')),
    'URL:'+s.sourceUrl,'STATUS:TENTATIVE','CLASS:PRIVATE','END:VEVENT');
  }

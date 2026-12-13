@@ -1,0 +1,204 @@
+{
+  "schema": "accessslot-mcp-example/v1",
+  "example": true,
+  "transport": "stdio",
+  "protocol": "2026-07-28",
+  "source": "Snapshot example recorded with the local Node check. No model or live city request.",
+  "server": {
+    "name": "accessslot-paris",
+    "version": "1.0.0"
+  },
+  "recordedAt": "2026-12-13T16:21:41.552Z",
+  "tools": [
+    "inspect_listing",
+    "read_sessions",
+    "find_sessions"
+  ],
+  "totalReady": 115,
+  "unknownIdRejected": true,
+  "calls": [
+    {
+      "request": {
+        "name": "inspect_listing",
+        "arguments": {
+          "eventId": "127757"
+        }
+      },
+      "result": {
+        "date": "2027-01-23",
+        "timeZone": "Europe/Paris",
+        "retrievedAt": "2026-12-13T15:37:32.449Z",
+        "publisher": "Ville de Paris · Que Faire à Paris ?",
+        "source": "https://opendata.paris.fr/explore/assets/que-faire-a-paris-/",
+        "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "sha256": "2d9a7c7dac10cb988856f37ccf9afe9ed5cb04b067ec3d521f8f1b89e5fde144",
+        "requiresRecheck": true,
+        "reviewOnly": true,
+        "caution": "Dated public evidence. Recheck the city listing and venue before travel. Reserve separately if required. No booking, seat or route is confirmed. Null means unknown.",
+        "eventId": "127757",
+        "url": "https://www.paris.fr/evenements/nuits-de-la-lecture-rendez-vous-avec-notre-enfance-127757",
+        "slotCount": 2,
+        "offsetConflict": true,
+        "multipleAllAges": true,
+        "pmr": true,
+        "deaf": true,
+        "blind": true,
+        "signLanguage": null,
+        "hearingWithoutSign": true
+      }
+    },
+    {
+      "request": {
+        "name": "read_sessions",
+        "arguments": {
+          "eventId": "127757"
+        }
+      },
+      "result": {
+        "date": "2027-01-23",
+        "timeZone": "Europe/Paris",
+        "retrievedAt": "2026-12-13T15:01:24Z",
+        "publisher": "Ville de Paris · Que Faire à Paris ?",
+        "source": "https://opendata.paris.fr/explore/assets/que-faire-a-paris-/",
+        "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "sha256": "9cd3593a0a00a5d3085e4ba55816b0914fd629f5f0bdfce221ad62b6a74152c4",
+        "requiresRecheck": true,
+        "reviewOnly": true,
+        "caution": "Dated public evidence. Recheck the city listing and venue before travel. Reserve separately if required. No booking, seat or route is confirmed. Null means unknown.",
+        "eventId": "127757",
+        "sessions": [
+          {
+            "id": "127757-1830",
+            "eventId": "127757",
+            "title": "Family stories",
+            "venue": "Bibliothèque Georges Brassens",
+            "address": "38 rue Gassendi, 75014 Paris",
+            "sourceUrl": "https://www.paris.fr/evenements/nuits-de-la-lecture-rendez-vous-avec-notre-enfance-127757",
+            "start": "18:30",
+            "end": "19:15",
+            "minAge": 7,
+            "maxAge": 107,
+            "childOnly": false,
+            "pmr": true,
+            "deaf": true,
+            "blind": true,
+            "signLanguage": false,
+            "booking": "required",
+            "titleFr": "Nuits de la lecture : rendez-vous avec notre enfance !",
+            "accompaniedByAdult": false
+          },
+          {
+            "id": "127757-2000",
+            "eventId": "127757",
+            "title": "Teen & adult stories",
+            "venue": "Bibliothèque Georges Brassens",
+            "address": "38 rue Gassendi, 75014 Paris",
+            "sourceUrl": "https://www.paris.fr/evenements/nuits-de-la-lecture-rendez-vous-avec-notre-enfance-127757",
+            "start": "20:00",
+            "end": "20:45",
+            "minAge": 11,
+            "maxAge": 111,
+            "childOnly": false,
+            "pmr": true,
+            "deaf": true,
+            "blind": true,
+            "signLanguage": false,
+            "booking": "required",
+            "titleFr": "Nuits de la lecture : rendez-vous avec notre enfance !",
+            "accompaniedByAdult": false
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "name": "find_sessions",
+        "arguments": {
+          "eventId": "127493"
+        }
+      },
+      "result": {
+        "date": "2027-01-23",
+        "timeZone": "Europe/Paris",
+        "retrievedAt": "2026-12-13T16:03:11.746Z",
+        "publisher": "Ville de Paris · Que Faire à Paris ?",
+        "source": "https://opendata.paris.fr/explore/assets/que-faire-a-paris-/",
+        "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "sha256": "5097731881657e698ae39670e5b5cabeda36da80217f35007cb8bfc69abc8449",
+        "requiresRecheck": true,
+        "reviewOnly": true,
+        "caution": "Dated public evidence. Recheck the city listing and venue before travel. Reserve separately if required. No booking, seat or route is confirmed. Null means unknown.",
+        "total": 2,
+        "returned": 2,
+        "nextOffset": null,
+        "sessions": [
+          {
+            "id": "127493-1030",
+            "eventId": "127493",
+            "title": "Les Margotines",
+            "venue": "Médiathèque Marguerite Yourcenar",
+            "address": "41, rue d'Alleray",
+            "sourceUrl": "https://www.paris.fr/evenements/les-margotines-127493",
+            "start": "10:30",
+            "end": "11:00",
+            "minAge": 0,
+            "maxAge": 2,
+            "childOnly": true,
+            "pmr": true,
+            "deaf": null,
+            "blind": true,
+            "signLanguage": null,
+            "booking": "required",
+            "postcode": "75015",
+            "ready": true,
+            "adultOnly": false,
+            "minMonths": 6,
+            "maxMonthsInclusive": 35,
+            "requiresConfirmation": false,
+            "bookingRequired": true,
+            "startUtc": "2027-01-23T09:30:00Z",
+            "endUtc": "2027-01-23T10:00:00Z",
+            "split": true,
+            "audienceType": "family",
+            "conditions": [
+              "Registration opens 23 December.",
+              "For babies aged six months through two years."
+            ]
+          },
+          {
+            "id": "127493-1100",
+            "eventId": "127493",
+            "title": "Les Margotines",
+            "venue": "Médiathèque Marguerite Yourcenar",
+            "address": "41, rue d'Alleray",
+            "sourceUrl": "https://www.paris.fr/evenements/les-margotines-127493",
+            "start": "11:00",
+            "end": "11:30",
+            "minAge": 3,
+            "maxAge": 6,
+            "childOnly": true,
+            "pmr": true,
+            "deaf": null,
+            "blind": true,
+            "signLanguage": null,
+            "booking": "required",
+            "postcode": "75015",
+            "ready": true,
+            "adultOnly": false,
+            "minMonths": 36,
+            "maxMonthsInclusive": 83,
+            "requiresConfirmation": false,
+            "bookingRequired": true,
+            "startUtc": "2027-01-23T10:00:00Z",
+            "endUtc": "2027-01-23T10:30:00Z",
+            "split": true,
+            "audienceType": "family",
+            "conditions": [
+              "Registration opens 23 December."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

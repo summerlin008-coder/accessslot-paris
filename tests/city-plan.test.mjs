@@ -58,3 +58,17 @@ test('whole-day calendar is UTF-8 folded, private, tentative, and does not conta
  assert.doesNotMatch(body,/private-sentinel|ATTENDEE|ORGANIZER|VALARM/);
  assert.ok(body.split('\r\n').every(l=>Buffer.byteLength(l)<=75));
 });
+
+test('a personal gallery visit can use part of the published window, never a story performance',async()=>{
+ const {visitInside}=await import('../public/city/plan.mjs');
+ const slot=get('111062-0900');
+ assert.throws(()=>visitInside(slot,'08:45','09:45'));
+ assert.throws(()=>visitInside(slot,'18:30','19:01'));
+ assert.throws(()=>visitInside(slot,'11:00','10:00'));
+ assert.throws(()=>visitInside(get('127757-2000'),'20:05','20:45'));
+ const visit=visitInside(slot,'11:00','12:15');
+ const p={...prefs(),busy:[{start:'09:00',end:'10:30'}]},checked=new Map([[slot.eventId,{status:'verified',at:new Date(now).toISOString()}]]);
+ assert(!assess(slot,p,[],now).fits);assert(assess(visit,p,[],now).fits);
+ assert.match(calendarFile(data,[visit],p,checked,new Set(),now),/DTSTART:20270123T100000Z/);
+ assert.throws(()=>calendarFile(data,[{...visit,end:'12:20'}],p,checked,new Set(),now));
+});
