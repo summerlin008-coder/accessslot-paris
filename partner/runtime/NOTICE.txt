@@ -1,0 +1,8 @@
+AccessSlot Paris uses parts of the Apache-2.0 licensed browser runtime of
+Cognizant AI Lab, https://github.com/cognizant-ai-labs/agentic-web
+commit c664b0f2a7b8bb9a7d2a82468dfe474c4725001a, skills/agentify-website/runtime.
+Upstream identifies nsdeploy revision 53a787c as its baseline.
+The license is included in LICENSE.txt. Original notices are retained.
+The optional account, stored key, chat UI, LangChain bundle and executable tool
+worker are omitted. AccessSlot modifications are documented at the top of
+changed files. No bundled fonts, stock images or sponsor accounts are required.

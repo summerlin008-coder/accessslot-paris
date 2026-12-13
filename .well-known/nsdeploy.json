@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "accessslot_paris",
+      "front_man": "visit_planner",
+      "aliases": [
+        "accessslot_paris",
+        "visit_planner"
+      ],
+      "url": "accessslot_paris"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

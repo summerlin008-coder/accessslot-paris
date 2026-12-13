@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "accessslot_paris"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "accessslot_paris": {
+      "accessslot_public": "https://rawcdn.githack.com/summerlin008-coder/accessslot-paris/0a97921607be8919e13cd7c970b05369e066025d/public/partner/accessslot_public"
+    }
+  }
+}

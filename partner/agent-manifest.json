@@ -1,0 +1,66 @@
+{
+  "brand": "AccessSlot Paris public programme",
+  "networks": [
+    {
+      "name": "accessslot_public",
+      "front_man": "programme_desk",
+      "hocon": "./accessslot_public.network.json",
+      "description": "Read one listed event from the dated City of Paris snapshot.",
+      "sample_queries": [
+        "Check the sessions for event 127757.",
+        "Does event 127396 list sign language support?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "byok_router": "https://api.openai.com/v1",
+    "mock": false
+  },
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "allowed_peers": [],
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "accessslot_public",
+        "front_man": "programme_desk",
+        "aliases": [
+          "accessslot_public",
+          "programme_desk"
+        ],
+        "url": "accessslot_public"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "accessslot_public",
+    "front_man": "programme_desk",
+    "available": false,
+    "reason": "Static site with a registered action."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_sessions"
+    ]
+  }
+}

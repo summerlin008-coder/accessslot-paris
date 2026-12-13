@@ -1,0 +1,12 @@
+{
+  "peerUrl": "https://rawcdn.githack.com/summerlin008-coder/accessslot-paris/0a97921607be8919e13cd7c970b05369e066025d/public/partner/accessslot_public",
+  "peerTool": "summerlin008_coder_accessslot_paris_0a97921607be8919e13cd7c9",
+  "router": "https://api.openai.com/v1",
+  "model": "gpt-5.4-mini",
+  "integrity": {
+    "agent-manifest.json": "28ca1fd3f2e5059a7d52a8a523d2358966aeef8051f25ae4f750a82ab9a192ee",
+    "accessslot_public.network.json": "7881410c3ecc6bb7f882be42e0aaa5f887edd5b102d94051f0077d9ff170cd40",
+    "links.json": "1ee14e8b63b3211333ef43607ad3cb46947eac8ebe3f8037df9a0fb8552f9f85",
+    "events.json": "9cd3593a0a00a5d3085e4ba55816b0914fd629f5f0bdfce221ad62b6a74152c4"
+  }
+}
