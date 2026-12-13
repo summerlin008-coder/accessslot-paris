@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "accessslot_public"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

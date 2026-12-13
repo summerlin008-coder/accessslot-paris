@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "accessslot_public",
+  "front_man": "programme_desk",
+  "available": false,
+  "reason": "Static site with a registered action."
+}

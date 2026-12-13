@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "accessslot_paris": {
+      "accessslot_public": "http://127.0.0.1:52187/partner/accessslot_public"
+    }
+  }
+}

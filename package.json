@@ -1,0 +1,10 @@
+{
+  "name":"accessslot-paris","version":"1.0.0","type":"module","private":true,"engines":{"node":">=22"},
+  "scripts":{
+    "dev":"node scripts/serve.mjs public",
+    "preview":"node scripts/serve.mjs dist",
+    "test":"node --test tests/*.test.mjs",
+    "verify:truth":"node scripts/verify_truth.mjs",
+    "build":"npm run verify:truth && node scripts/build.mjs"
+  }
+}

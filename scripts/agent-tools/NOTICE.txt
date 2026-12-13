@@ -1,0 +1,5 @@
+Cognizant AI Lab agentify-website, Apache-2.0
+https://github.com/cognizant-ai-labs/agentic-web/tree/c664b0f2a7b8bb9a7d2a82468dfe474c4725001a/skills/agentify-website
+Unmodified build_network.mjs, network.hocon and bridge template. The build
+helper reads the upstream template only to compare conventions and emits the
+bridge, discovery files and resolved data for the original AccessSlot graphs.

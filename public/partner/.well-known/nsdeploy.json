@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "accessslot_public",
+      "front_man": "programme_desk",
+      "aliases": [
+        "accessslot_public",
+        "programme_desk"
+      ],
+      "url": "accessslot_public"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

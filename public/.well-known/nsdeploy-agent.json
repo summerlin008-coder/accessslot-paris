@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "accessslot_paris",
+  "front_man": "visit_planner",
+  "available": false,
+  "reason": "Static site with a registered action."
+}

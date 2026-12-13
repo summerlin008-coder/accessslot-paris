@@ -1,0 +1,68 @@
+{
+  "brand": "AccessSlot Paris",
+  "networks": [
+    {
+      "name": "accessslot_paris",
+      "front_man": "visit_planner",
+      "hocon": "./accessslot_paris.network.json",
+      "description": "Prepare a private review of one public event.",
+      "sample_queries": [
+        "Check the sessions for event 127757.",
+        "Does event 127396 list sign language support?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "byok_router": "https://api.openai.com/v1",
+    "mock": false
+  },
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:52187"
+  ],
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "accessslot_paris",
+        "front_man": "visit_planner",
+        "aliases": [
+          "accessslot_paris",
+          "visit_planner"
+        ],
+        "url": "accessslot_paris"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "accessslot_paris",
+    "front_man": "visit_planner",
+    "available": false,
+    "reason": "Static site with a registered action."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./agent/site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "prepare_review"
+    ]
+  }
+}
