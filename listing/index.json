@@ -1,0 +1,2095 @@
+{
+  "date": "2027-01-23",
+  "retrievedAt": "2026-12-13T15:37:32.449Z",
+  "source": "https://opendata.paris.fr/explore/assets/que-faire-a-paris-/",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "Contains information from Ville de Paris, Que Faire à Paris ? Derived database under ODbL 1.0.",
+  "method": "Free Paris records with a source start dated 23 January 2027, within the specified date window. Distinct raw starts per listing. Offset differs from Paris winter time. Unknown includes all non-affirmative labels. Flags require review and do not certify access or corrected times.",
+  "summary": {
+    "screened": 251,
+    "listed": 121,
+    "starts": 124,
+    "offsetConflict": 121,
+    "multipleAllAges": 2,
+    "hearingWithoutSign": 12
+  },
+  "pages": [
+    {
+      "url": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/que-faire-a-paris-/records?select=id%2Curl%2Ctitle%2Caudience%2Coccurrences%2Csign_language%2Cpmr%2Cdeaf%2Cblind%2Cupdated_at&where=address_city%3D%27Paris%27+AND+price_type%3D%27gratuit%27+AND+occurrences+IS+NOT+NULL+AND+date_start%3Cdate%272027-01-25%27+AND+date_end%3E%3Ddate%272027-01-22%27&order_by=id&limit=100&offset=0",
+      "count": 100,
+      "sha256": "708a21ff58e2a828aa8cea20d30ae7f4f9df9bcbdd653898bc74b0a894e9e889"
+    },
+    {
+      "url": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/que-faire-a-paris-/records?select=id%2Curl%2Ctitle%2Caudience%2Coccurrences%2Csign_language%2Cpmr%2Cdeaf%2Cblind%2Cupdated_at&where=address_city%3D%27Paris%27+AND+price_type%3D%27gratuit%27+AND+occurrences+IS+NOT+NULL+AND+date_start%3Cdate%272027-01-25%27+AND+date_end%3E%3Ddate%272027-01-22%27&order_by=id&limit=100&offset=100",
+      "count": 100,
+      "sha256": "6df8545190d79e51ffbb645ba317b4dfbba8e2a49b43b52b577fb1f1b426599f"
+    },
+    {
+      "url": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/que-faire-a-paris-/records?select=id%2Curl%2Ctitle%2Caudience%2Coccurrences%2Csign_language%2Cpmr%2Cdeaf%2Cblind%2Cupdated_at&where=address_city%3D%27Paris%27+AND+price_type%3D%27gratuit%27+AND+occurrences+IS+NOT+NULL+AND+date_start%3Cdate%272027-01-25%27+AND+date_end%3E%3Ddate%272027-01-22%27&order_by=id&limit=100&offset=200",
+      "count": 51,
+      "sha256": "3a9881074c35bb505ebe0bd97561b32e245bdc76ef283ef3bd3d976f01c36612"
+    }
+  ],
+  "rows": [
+    {
+      "id": "11050",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-louis-blanc-11050",
+      "title": "Les Samedis en Famille · Crèche Louis Blanc",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T11:49:24+00:00"
+    },
+    {
+      "id": "11117",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-la-creche-la-garenne-11117",
+      "title": "Les Samedis en Famille · Crèche La Garenne",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T12:04:32+00:00"
+    },
+    {
+      "id": "11206",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-laure-diebold-11206",
+      "title": "Les Samedis en Famille · Crèche Laure Diebold",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T16:48:22+00:00"
+    },
+    {
+      "id": "11207",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-saint-charles-11207",
+      "title": "Les Samedis en Famille · Crèche Saint-Charles",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-04T10:10:02+00:00"
+    },
+    {
+      "id": "11208",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-chanzy-11208",
+      "title": "Les Samedis en Famille · Crèche Chanzy",
+      "audience": "Public tout-petits. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-09-02T10:35:31+00:00"
+    },
+    {
+      "id": "11209",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-versailles-11209",
+      "title": "Les Samedis en Famille · Crèche Versailles",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T14:23:46+00:00"
+    },
+    {
+      "id": "11212",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-bichat-11212",
+      "title": "Les Samedis en Famille · Crèche Bichat",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T11:53:02+00:00"
+    },
+    {
+      "id": "11214",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-montera-11214",
+      "title": "Les Samedis en Famille · Crèche Montera",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T11:58:22+00:00"
+    },
+    {
+      "id": "11215",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-pereire-11215",
+      "title": "Les Samedis en Famille · Crèche Pereire",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T14:26:21+00:00"
+    },
+    {
+      "id": "11234",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-fontaine-a-mulard-11234",
+      "title": "Les Samedis en Famille · Crèche Fontaine à Mulard",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T11:59:48+00:00"
+    },
+    {
+      "id": "11236",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-marguerite-long-11236",
+      "title": "Les Samedis en Famille · Crèche Marguerite Long",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T14:27:46+00:00"
+    },
+    {
+      "id": "11398",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-bassompierre-11398",
+      "title": "Les Samedis en Famille · Crèche Bassompierre",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-04T10:06:09+00:00"
+    },
+    {
+      "id": "11427",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-monplaisir-11427",
+      "title": "Les Samedis en Famille · Crèche Monplaisir",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-04T10:23:19+00:00"
+    },
+    {
+      "id": "11516",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-cite-lepage-11516",
+      "title": "Les Samedis en Famille · Crèche Cité Lepage",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-04T10:11:51+00:00"
+    },
+    {
+      "id": "19842",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-rambuteau-19842",
+      "title": "Les Samedis en Famille · Crèche Rambuteau",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-04T10:03:04+00:00"
+    },
+    {
+      "id": "19844",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-des-pretres-saint-severin-19844",
+      "title": "Les Samedis en Famille · Crèche des Prêtres Saint-Séverin",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T11:44:10+00:00"
+    },
+    {
+      "id": "19846",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-de-la-folie-regnault-19846",
+      "title": "Les Samedis en Famille · Crèche de la Folie Régnault",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T16:50:20+00:00"
+    },
+    {
+      "id": "19847",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-villiot-19847",
+      "title": "Les Samedis en Famille · Crèche Villiot",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T11:57:02+00:00"
+    },
+    {
+      "id": "19848",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-cabanis-19848",
+      "title": "Les Samedis en Famille · Crèche Cabanis",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T12:02:06+00:00"
+    },
+    {
+      "id": "34183",
+      "url": "https://www.paris.fr/evenements/ateliers-numeriques-34183",
+      "title": "Ateliers numériques",
+      "audience": "Public adultes. A partir de 15 ans.",
+      "starts": [
+        "2027-01-23T10:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-08T15:55:51+00:00"
+    },
+    {
+      "id": "41823",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-baptiste-renard-41823",
+      "title": "Les Samedis en Famille · Crèche Baptiste Renard",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T12:00:52+00:00"
+    },
+    {
+      "id": "41829",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-la-vieuville-41829",
+      "title": "Les Samedis en Famille · Crèche La Vieuville",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T14:29:21+00:00"
+    },
+    {
+      "id": "41834",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-madeleine-reberioux-41834",
+      "title": "Les Samedis en Famille · Crèche Madeleine Rebérioux",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T15:11:37+00:00"
+    },
+    {
+      "id": "49961",
+      "url": "https://www.paris.fr/evenements/atelier-podcast-litteraire-culture-club-sur-les-ondes-49961",
+      "title": "Lieux-dits : Atelier Podcast",
+      "audience": "Public adultes. A partir de 15 ans.",
+      "starts": [
+        "2027-01-23T10:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-28T10:57:41+00:00"
+    },
+    {
+      "id": "57965",
+      "url": "https://www.paris.fr/evenements/atelier-d-auto-reparation-de-velo-cyclocube-57965",
+      "title": "Atelier d'auto-réparation de vélo avec Cyclocube",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T10:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-07-22T16:35:07+00:00"
+    },
+    {
+      "id": "70430",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-dagorno-70430",
+      "title": "Les Samedis en Famille · Crèche Dagorno",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-04T10:23:56+00:00"
+    },
+    {
+      "id": "70952",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-mariniers-70952",
+      "title": "Les Samedis en Famille · Crèche Mariniers",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T12:03:14+00:00"
+    },
+    {
+      "id": "70954",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-lefebvre-70954",
+      "title": "Les Samedis en Famille · Crèche Lefebvre",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-04T10:11:03+00:00"
+    },
+    {
+      "id": "70955",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-aubervilliers-70955",
+      "title": "Les Samedis en Famille · Crèche Aubervilliers",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T16:54:01+00:00"
+    },
+    {
+      "id": "70956",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-crimee-70956",
+      "title": "Les Samedis en Famille · Crèche Crimée",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-04T10:22:38+00:00"
+    },
+    {
+      "id": "76279",
+      "url": "https://www.paris.fr/evenements/nuits-de-la-lecture-2025-musiques-et-plaisirs-de-la-table-76279",
+      "title": "Nuits de la lecture 2027 - L'enfance",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T17:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-03T17:54:55+00:00"
+    },
+    {
+      "id": "77626",
+      "url": "https://www.paris.fr/evenements/climopoly-77626",
+      "title": "Climopoly",
+      "audience": "Public jeunes. A partir de 12 ans. Jusqu'à 18 ans.",
+      "starts": [
+        "2027-01-23T10:30:00+02:00",
+        "2027-01-23T15:00:00+02:00"
+      ],
+      "slotCount": 2,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-26T12:12:29+00:00"
+    },
+    {
+      "id": "90006",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-garanciere-90006",
+      "title": "Les Samedis en Famille · Crèche Garancière",
+      "audience": "Public tout-petits, enfants et jeunes. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T11:45:17+00:00"
+    },
+    {
+      "id": "90007",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-popincourt-90007",
+      "title": "Les Samedis en Famille · Crèche Popincourt",
+      "audience": "Public tout-petits. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T11:54:11+00:00"
+    },
+    {
+      "id": "91388",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-la-rochefoucauld-91388",
+      "title": "Les Samedis en Famille · Crèche La Rochefoucauld",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T11:48:05+00:00"
+    },
+    {
+      "id": "91390",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-schloesing-91390",
+      "title": "Les Samedis en Famille · Crèche Schloesing",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T14:22:43+00:00"
+    },
+    {
+      "id": "92346",
+      "url": "https://www.paris.fr/evenements/master-classes-ateliers-rencontres-restitutions-et-conferences-92346",
+      "title": "Master classes, ateliers, rencontres, restitutions et conférences",
+      "audience": "Public jeunes et adultes.",
+      "starts": [
+        "2027-01-23T10:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-09T11:36:22+00:00"
+    },
+    {
+      "id": "98053",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-pixerecourt-98053",
+      "title": "Les Samedis en Famille · Crèche Pixérécourt",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-04T10:25:28+00:00"
+    },
+    {
+      "id": "103262",
+      "url": "https://www.paris.fr/evenements/jeux-de-societe-et-jeux-de-role-103262",
+      "title": "Jeux de société à la médiathèque Marguerite Duras",
+      "audience": "Public enfants et adultes.",
+      "starts": [
+        "2027-01-23T16:15:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-09-20T15:04:50+00:00"
+    },
+    {
+      "id": "108693",
+      "url": "https://www.paris.fr/evenements/atelier-de-conversation-en-francais-108693",
+      "title": "Atelier de conversation en français",
+      "audience": "Public jeunes et adultes.",
+      "starts": [
+        "2027-01-23T10:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-12T16:12:55+00:00"
+    },
+    {
+      "id": "109294",
+      "url": "https://www.paris.fr/evenements/la-buvette-du-climat-revient-avec-yes-we-camp-109294",
+      "title": "La Buvette du Climat revient avec Yes We Camp",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T11:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-06-25T09:38:09+00:00"
+    },
+    {
+      "id": "111062",
+      "url": "https://www.paris.fr/evenements/iranica-la-voix-du-peuple-iranien-en-images-111062",
+      "title": "Iranica : la voix du peuple iranien en images",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T09:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-05-04T18:23:31+00:00"
+    },
+    {
+      "id": "115876",
+      "url": "https://www.paris.fr/evenements/concert-spectres-par-le-brass-band-de-la-sirene-115876",
+      "title": "Concert Spectres par Le Brass Band de La Sirène",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T20:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": true,
+      "signLanguage": true,
+      "updatedAt": "2026-07-07T14:37:39+00:00"
+    },
+    {
+      "id": "116632",
+      "url": "https://www.paris.fr/evenements/samedi-realite-virtuelle-116632",
+      "title": "Samedi réalité virtuelle",
+      "audience": "Public jeunes et adultes. A partir de 12 ans.",
+      "starts": [
+        "2027-01-23T15:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-07-18T15:17:35+00:00"
+    },
+    {
+      "id": "116801",
+      "url": "https://www.paris.fr/evenements/an-act-of-attention-116801",
+      "title": "An Act of Attention",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T12:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-07-21T17:58:13+00:00"
+    },
+    {
+      "id": "117197",
+      "url": "https://www.paris.fr/evenements/prolongations-117197",
+      "title": "Le bal des Ogresses",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T12:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-07-30T11:14:48+00:00"
+    },
+    {
+      "id": "117608",
+      "url": "https://www.paris.fr/evenements/cafe-culture-a-la-bibliotheque-maurice-genevoix-117608",
+      "title": "Café culture à la bibliothèque Maurice Genevoix",
+      "audience": "Public adultes. A partir de 15 ans. Jusqu'à 132 ans.",
+      "starts": [
+        "2027-01-23T11:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-25T13:32:50+00:00"
+    },
+    {
+      "id": "117942",
+      "url": "https://www.paris.fr/evenements/visionnaires-carte-blanche-a-prune-nourry-117942",
+      "title": "Visionnaires. Carte blanche à Prune Nourry",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T10:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-08-24T15:36:56+00:00"
+    },
+    {
+      "id": "117992",
+      "url": "https://www.paris.fr/evenements/semons-nos-resistances-117992",
+      "title": "Semons nos resistances",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T10:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-25T11:50:45+00:00"
+    },
+    {
+      "id": "118002",
+      "url": "https://www.paris.fr/evenements/la-carte-de-france-de-cassini-une-encyclopedie-du-territoire-118002",
+      "title": "Expo « La carte de France de Cassini. Une encyclopédie du territoire », aux Archives nationales",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T14:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-09T11:57:41+00:00"
+    },
+    {
+      "id": "118193",
+      "url": "https://www.paris.fr/evenements/joyeuse-retraite-papa-une-exposition-entre-documentaire-et-fiction-118193",
+      "title": "\"Joyeuse retraite papa\", une exposition entre documentaire et fiction",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T14:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-28T15:52:30+00:00"
+    },
+    {
+      "id": "118301",
+      "url": "https://www.paris.fr/evenements/les-samedis-en-famille-creche-convention-118301",
+      "title": "Les Samedis en Famille · Crèche Convention",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-08-31T16:43:16+00:00"
+    },
+    {
+      "id": "124350",
+      "url": "https://www.paris.fr/evenements/arts-plastiques-tous-niveaux-124350",
+      "title": "Arts plastiques tous niveaux",
+      "audience": "Public jeunes et adultes.",
+      "starts": [
+        "2027-01-23T15:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-09-21T12:03:25+00:00"
+    },
+    {
+      "id": "124353",
+      "url": "https://www.paris.fr/evenements/activite-manuelle-autour-des-contes-124353",
+      "title": "Activité manuelle autour des contes",
+      "audience": "Public enfants. A partir de 4 ans. Jusqu'à 10 ans.",
+      "starts": [
+        "2027-01-23T15:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-09-21T12:06:42+00:00"
+    },
+    {
+      "id": "124890",
+      "url": "https://www.paris.fr/evenements/la-maison-des-petits-au-centquatre-124890",
+      "title": "La Maison des Petits au CentQuatre",
+      "audience": "Public tout-petits et enfants. A partir de 5 ans.",
+      "starts": [
+        "2027-01-23T14:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-09-25T14:20:42+00:00"
+    },
+    {
+      "id": "125276",
+      "url": "https://www.paris.fr/evenements/from-rasht-darius-dolatyari-dolatdoust-125276",
+      "title": "From Rasht, Darius Dolatyari-Dolatdoust",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T14:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-10-02T11:27:25+00:00"
+    },
+    {
+      "id": "125750",
+      "url": "https://www.paris.fr/evenements/exposition-monographique-consacree-a-l-artiste-australienne-gw-bot-glyphmaker-la-metamorphose-des-signes-125750",
+      "title": "Exposition monographique consacrée à l’artiste australienne GW BOT | GLYPHMAKER - La métamorphose des signes",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T10:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": true,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-10-09T13:58:36+00:00"
+    },
+    {
+      "id": "125931",
+      "url": "https://www.paris.fr/evenements/exposition-envergure-s-wingspan-s-de-maya-hayuk-125931",
+      "title": "Exposition « Envergure(s) – Wingspan(s) » de Maya Hayuk",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T11:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-06T11:46:58+00:00"
+    },
+    {
+      "id": "126553",
+      "url": "https://www.paris.fr/evenements/rever-lire-grandir-126553",
+      "title": "Rêver, lire, grandir",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T18:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-10-27T10:47:54+00:00"
+    },
+    {
+      "id": "126834",
+      "url": "https://www.paris.fr/evenements/expo-photos-126834",
+      "title": "EXPO PHOTOS : « Filigranes »",
+      "audience": "Public jeunes et adultes.",
+      "starts": [
+        "2027-01-23T10:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": null,
+      "signLanguage": true,
+      "updatedAt": "2026-11-10T15:40:50+00:00"
+    },
+    {
+      "id": "126867",
+      "url": "https://www.paris.fr/evenements/jean-marquis-arpenteur-du-quotidien-photographies-1951-1983-126867",
+      "title": "Jean Marquis, arpenteur du quotidien. Photographies 1951-1983",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T11:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-10-30T14:36:15+00:00"
+    },
+    {
+      "id": "126896",
+      "url": "https://www.paris.fr/evenements/lieux-dits-ateliers-de-creation-de-la-plasticienne-claire-glorieux-126896",
+      "title": "Lieux-dits : Ateliers créatifs de Claire Glorieux",
+      "audience": "Public jeunes. A partir de 7 ans.",
+      "starts": [
+        "2027-01-23T10:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-04T15:24:39+00:00"
+    },
+    {
+      "id": "126898",
+      "url": "https://www.paris.fr/evenements/tr-ng-minh-quy-the-see-of-sadness-126898",
+      "title": "Trương Minh Quý | The See of Sadness",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T11:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-02T10:23:50+00:00"
+    },
+    {
+      "id": "126902",
+      "url": "https://www.paris.fr/evenements/performance-litteraire-sur-le-theme-de-l-enfance-126902",
+      "title": "Nuits de la lecture : Performance littéraire sur le thème de l'enfance",
+      "audience": "Public jeunes et adultes.",
+      "starts": [
+        "2027-01-23T16:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": true,
+      "signLanguage": true,
+      "updatedAt": "2026-11-18T14:39:31+00:00"
+    },
+    {
+      "id": "127125",
+      "url": "https://www.paris.fr/evenements/exposition-127125",
+      "title": "Exposition : la rencontre entre peinture et littérature",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T09:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-11-06T15:39:03+00:00"
+    },
+    {
+      "id": "127131",
+      "url": "https://www.paris.fr/evenements/marek-piasecki-a-friday-person-127131",
+      "title": "Marek Piasecki. A Friday Person",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T11:00:00+02:00",
+        "2027-01-23T14:00:00+02:00"
+      ],
+      "slotCount": 2,
+      "offsetConflict": true,
+      "multipleAllAges": true,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-05T12:25:31+00:00"
+    },
+    {
+      "id": "127326",
+      "url": "https://www.paris.fr/evenements/de-mimi-cracra-a-l-alphabet-fou-agnes-rosenstiehl-60-ans-de-creation-127326",
+      "title": "De Mimi Cracra à L'Alphabet fou : Agnès Rosenstiehl, 60 ans de création",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T10:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-09T17:48:18+00:00"
+    },
+    {
+      "id": "127396",
+      "url": "https://www.paris.fr/evenements/nuit-de-la-lecture-veillee-contes-avec-violaine-joffart-au-son-du-santour-et-du-qanoun-127396",
+      "title": "Nuit de la lecture : veillée contes avec Violaine Joffart au son de la santour basse et du qanoûn",
+      "audience": "Public jeunes et adultes. A partir de 6 ans.",
+      "starts": [
+        "2027-01-23T19:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-01T17:58:17+00:00"
+    },
+    {
+      "id": "127412",
+      "url": "https://www.paris.fr/evenements/james-barnor-le-style-dans-le-viseur-127412",
+      "title": "James Barnor, Le Style dans le viseur",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T11:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-10T19:32:41+00:00"
+    },
+    {
+      "id": "127464",
+      "url": "https://www.paris.fr/evenements/l-enfance-spectacle-en-langue-des-signes-francaise-et-en-francais-127464",
+      "title": "L'Enfance : spectacle en Langue des Signes Française et en français",
+      "audience": "Public enfants. A partir de 4 ans.",
+      "starts": [
+        "2027-01-23T10:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": true,
+      "signLanguage": true,
+      "updatedAt": "2026-11-28T14:35:49+00:00"
+    },
+    {
+      "id": "127471",
+      "url": "https://www.paris.fr/evenements/spectacle-petite-enfance-pepito-petit-bateau-127471",
+      "title": "Spectacle petite enfance : \"Pépito Petit bateau\"",
+      "audience": "Public enfants. A partir de 3 ans. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T10:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-11-24T15:57:57+00:00"
+    },
+    {
+      "id": "127493",
+      "url": "https://www.paris.fr/evenements/les-margotines-127493",
+      "title": "Les Margotines",
+      "audience": "Public tout-petits et enfants. Jusqu'à 6 ans.",
+      "starts": [
+        "2027-01-23T10:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-11-21T10:52:29+00:00"
+    },
+    {
+      "id": "127504",
+      "url": "https://www.paris.fr/evenements/exposition-ensemble-de-mira-m-yang-127504",
+      "title": "Exposition \"Ensemble\" de Mira M. Yang",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T11:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-13T16:26:02+00:00"
+    },
+    {
+      "id": "127579",
+      "url": "https://www.paris.fr/evenements/nuits-de-la-lecture-2027-bibliotheque-vivante-127579",
+      "title": "Nuits de la lecture 2027 - Bibliothèque vivante",
+      "audience": "Tout public. A partir de 10 ans.",
+      "starts": [
+        "2027-01-23T15:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-27T14:07:26+00:00"
+    },
+    {
+      "id": "127661",
+      "url": "https://www.paris.fr/evenements/nuits-de-la-lecture-pop-up-symphonie-127661",
+      "title": "Nuits de la lecture : Pop-up Symphonie",
+      "audience": "Public enfants.",
+      "starts": [
+        "2027-01-23T16:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-11-28T11:27:50+00:00"
+    },
+    {
+      "id": "127665",
+      "url": "https://www.paris.fr/evenements/nuits-de-la-lecture-des-cabanes-a-histoires-a-l-espace-jeunesse-127665",
+      "title": "Nuits de la lecture : l'espace jeunesse ouvert de 18h à 19h30 !",
+      "audience": "Public tout-petits, enfants et jeunes.",
+      "starts": [
+        "2027-01-23T18:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-25T12:20:51+00:00"
+    },
+    {
+      "id": "127749",
+      "url": "https://www.paris.fr/evenements/enfances-lectures-choisies-avec-geoffrey-rouge-carrassat-127749",
+      "title": "\"Enfances\", lectures choisies par Geoffrey Rouge-Carrassat",
+      "audience": "Public adultes.",
+      "starts": [
+        "2027-01-23T17:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-04T16:31:13+00:00"
+    },
+    {
+      "id": "127756",
+      "url": "https://www.paris.fr/evenements/cineponti-127756",
+      "title": "CinéPonti",
+      "audience": "Public enfants. A partir de 5 ans.",
+      "starts": [
+        "2027-01-23T16:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-04T10:29:40+00:00"
+    },
+    {
+      "id": "127757",
+      "url": "https://www.paris.fr/evenements/nuits-de-la-lecture-rendez-vous-avec-notre-enfance-127757",
+      "title": "Nuits de la lecture : rendez-vous avec notre enfance !",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T18:30:00+02:00",
+        "2027-01-23T20:00:00+02:00"
+      ],
+      "slotCount": 2,
+      "offsetConflict": true,
+      "multipleAllAges": true,
+      "pmr": true,
+      "deaf": true,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-11-19T13:32:14+00:00"
+    },
+    {
+      "id": "127772",
+      "url": "https://www.paris.fr/evenements/bal-litteraire-avec-la-compagnie-la-tendresse-mene-par-emmanuelle-jeser-127772",
+      "title": "Bal littéraire avec la Compagnie La tendresse, mené par Emmanuelle Jeser",
+      "audience": "Public adultes.",
+      "starts": [
+        "2027-01-23T18:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": true,
+      "signLanguage": true,
+      "updatedAt": "2026-11-27T13:45:19+00:00"
+    },
+    {
+      "id": "127775",
+      "url": "https://www.paris.fr/evenements/une-nuit-dans-la-cabane-aux-histoires-de-la-mediatheque-virginia-woolf-127775",
+      "title": "Une nuit dans la cabane aux histoires de la médiathèque Virginia Woolf",
+      "audience": "Public enfants. A partir de 5 ans. Jusqu'à 11 ans.",
+      "starts": [
+        "2027-01-23T18:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": true,
+      "signLanguage": true,
+      "updatedAt": "2026-11-28T17:53:44+00:00"
+    },
+    {
+      "id": "127835",
+      "url": "https://www.paris.fr/evenements/atelier-d-ecriture-avec-la-compagnie-la-tendresse-en-amont-du-bal-litteraire-127835",
+      "title": "Atelier d'écriture avec la Compagnie La tendresse en amont du Bal littéraire",
+      "audience": "Public adultes.",
+      "starts": [
+        "2027-01-23T13:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": true,
+      "signLanguage": true,
+      "updatedAt": "2026-11-27T14:16:25+00:00"
+    },
+    {
+      "id": "127870",
+      "url": "https://www.paris.fr/evenements/atelier-enluminure-et-typographie-avec-rot-bo-krik-127870",
+      "title": "Atelier enluminure et typographie avec Ròt-Bò-Krik",
+      "audience": "Public enfants et jeunes. A partir de 8 ans.",
+      "starts": [
+        "2027-01-23T14:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-02T15:39:11+00:00"
+    },
+    {
+      "id": "127878",
+      "url": "https://www.paris.fr/evenements/exposition-solo-la-gravite-ascendante-xia-jiqing-127878",
+      "title": "Exposition solo « La gravité ascendante » : Xia JiQing",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T11:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-11T17:53:03+00:00"
+    },
+    {
+      "id": "127899",
+      "url": "https://www.paris.fr/evenements/reading-party-intergenerationnelle-127899",
+      "title": "Reading party intergénérationnelle",
+      "audience": "Tout public. A partir de 10 ans.",
+      "starts": [
+        "2027-01-23T18:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-01T13:39:08+00:00"
+    },
+    {
+      "id": "127915",
+      "url": "https://www.paris.fr/evenements/rencontre-avec-marie-docher-autour-de-son-livre-et-les-familles-aussi-127915",
+      "title": "Rencontre avec Marie Docher autour de son livre \"Et les familles aussi\".",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T11:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-28T16:40:44+00:00"
+    },
+    {
+      "id": "127955",
+      "url": "https://www.paris.fr/evenements/lecture-dessinee-et-rencontre-la-petite-fille-qui-ne-savait-pas-dessiner-127955",
+      "title": "Lecture dessinée et rencontre : La petite fille qui ne savait pas dessiner",
+      "audience": "Public jeunes et adultes. A partir de 10 ans.",
+      "starts": [
+        "2027-01-23T16:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-11-28T11:48:44+00:00"
+    },
+    {
+      "id": "127969",
+      "url": "https://www.paris.fr/evenements/lectures-d-enfance-127969",
+      "title": "Lectures d'enfance",
+      "audience": "Public enfants et adultes. A partir de 14 ans.",
+      "starts": [
+        "2027-01-23T17:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-11-27T17:13:47+00:00"
+    },
+    {
+      "id": "128124",
+      "url": "https://www.paris.fr/evenements/cafe-litteraire-votre-livre-de-chevet-128124",
+      "title": "Café littéraire \"Votre livre de chevet\"",
+      "audience": "Public adultes. A partir de 16 ans.",
+      "starts": [
+        "2027-01-23T11:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-01T13:44:40+00:00"
+    },
+    {
+      "id": "128205",
+      "url": "https://www.paris.fr/evenements/sous-tes-petits-pieds-atelier-lecture-autour-du-tapis-cree-par-sarah-bazire-128205",
+      "title": "\"Sous tes petits pieds\" - atelier-lecture autour du tapis créé par Sarah Bazire",
+      "audience": "Public tout-petits et enfants. A partir de 2 ans. Jusqu'à 7 ans.",
+      "starts": [
+        "2027-01-23T10:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-28T11:35:29+00:00"
+    },
+    {
+      "id": "128227",
+      "url": "https://www.paris.fr/evenements/samedi-lectures-special-enfances-128227",
+      "title": "Samedi lectures spécial enfances",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T10:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-11-28T14:20:26+00:00"
+    },
+    {
+      "id": "128229",
+      "url": "https://www.paris.fr/evenements/la-nuit-de-la-lecture-pour-les-enfants-a-violette-leduc-128229",
+      "title": "La Nuit de la lecture pour les enfants à Violette Leduc",
+      "audience": "Public tout-petits, enfants et jeunes.",
+      "starts": [
+        "2027-01-23T17:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-08T17:46:34+00:00"
+    },
+    {
+      "id": "128246",
+      "url": "https://www.paris.fr/evenements/exposition-photo-metamorphoses-silencieuses-infiniment-petit-128246",
+      "title": "Exposition photo « Métamorphoses silencieuses - Infiniment petit »",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T13:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-11-25T12:10:29+00:00"
+    },
+    {
+      "id": "128327",
+      "url": "https://www.paris.fr/evenements/l-heure-du-conte-128327",
+      "title": "L'heure du conte",
+      "audience": "Public tout-petits et enfants. A partir de 2 ans.",
+      "starts": [
+        "2027-01-23T11:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-26T11:09:47+00:00"
+    },
+    {
+      "id": "128342",
+      "url": "https://www.paris.fr/evenements/heure-du-conte-128342",
+      "title": "Heure du conte",
+      "audience": "Public enfants. A partir de 5 ans.",
+      "starts": [
+        "2027-01-23T11:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-26T12:53:35+00:00"
+    },
+    {
+      "id": "128405",
+      "url": "https://www.paris.fr/evenements/nuits-de-la-lecture-a-la-bibliotheque-l-heure-joyeuse-128405",
+      "title": "Nuits de la lecture à la bibliothèque l'Heure Joyeuse",
+      "audience": "Public tout-petits et adultes. A partir de 1 ans. Jusqu'à 3 ans.",
+      "starts": [
+        "2027-01-23T18:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-09T16:38:03+00:00"
+    },
+    {
+      "id": "128408",
+      "url": "https://www.paris.fr/evenements/machinations-128408",
+      "title": "Machinations !",
+      "audience": "Public enfants. A partir de 7 ans.",
+      "starts": [
+        "2027-01-23T15:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-12T15:11:11+00:00"
+    },
+    {
+      "id": "128430",
+      "url": "https://www.paris.fr/evenements/salle-de-lecture-et-de-jeux-sur-le-theme-de-la-ferme-128430",
+      "title": "Salle de lecture et de jeux sur le thème de la Ferme",
+      "audience": "Public enfants et adultes. A partir de 3 ans.",
+      "starts": [
+        "2027-01-23T13:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-27T15:35:30+00:00"
+    },
+    {
+      "id": "128464",
+      "url": "https://www.paris.fr/evenements/reading-party-avec-jean-baptiste-andrea-128464",
+      "title": "Reading party avec Jean-Baptiste Andrea",
+      "audience": "Public adultes. A partir de 16 ans.",
+      "starts": [
+        "2027-01-23T18:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-04T14:50:41+00:00"
+    },
+    {
+      "id": "128489",
+      "url": "https://www.paris.fr/evenements/nuits-de-la-lecture-l-enfance-chahuteuse-du-polar-jeunesse-128489",
+      "title": "Nuits de la lecture : L'enfance chahuteuse du Polar jeunesse",
+      "audience": "Public adultes.",
+      "starts": [
+        "2027-01-23T15:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-28T16:43:42+00:00"
+    },
+    {
+      "id": "128506",
+      "url": "https://www.paris.fr/evenements/atelier-de-lecture-a-voix-haute-avec-isabelle-mestre-128506",
+      "title": "Atelier de lecture à voix haute avec Isabelle Mestre",
+      "audience": "Public jeunes et adultes. A partir de 12 ans.",
+      "starts": [
+        "2027-01-23T18:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-12-11T10:47:23+00:00"
+    },
+    {
+      "id": "128518",
+      "url": "https://www.paris.fr/evenements/l-enfant-sortilege-contes-musicaux-en-duo-128518",
+      "title": "Nuit de la lecture 2027 : Contes musicaux en duo, \"L'Enfant Sortilège\"",
+      "audience": "Tout public. A partir de 9 ans.",
+      "starts": [
+        "2027-01-23T18:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-09T15:43:16+00:00"
+    },
+    {
+      "id": "128521",
+      "url": "https://www.paris.fr/evenements/lecture-musicale-avec-jean-claude-mourlevat-et-lola-malique-128521",
+      "title": "Lecture musicale avec Jean-Claude Mourlevat et Lola Malique",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T18:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-28T17:09:39+00:00"
+    },
+    {
+      "id": "128530",
+      "url": "https://www.paris.fr/evenements/vernissage-d-exposition-la-ville-restitution-de-residence-artistique-128530",
+      "title": "Vernissage d'exposition \"La Ville\" - restitution de résidence artistique",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T17:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-10T16:25:53+00:00"
+    },
+    {
+      "id": "128533",
+      "url": "https://www.paris.fr/evenements/viens-on-joue-atelier-theatre-avec-sylvain-levey-128533",
+      "title": "Viens on joue ! Atelier théâtre avec Sylvain Levey",
+      "audience": "Public enfants et jeunes. A partir de 8 ans. Jusqu'à 12 ans.",
+      "starts": [
+        "2027-01-23T14:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-29T20:16:28+00:00"
+    },
+    {
+      "id": "128559",
+      "url": "https://www.paris.fr/evenements/shen-yuan-la-promesse-d-un-nouvel-horizon-128559",
+      "title": "Shen Yuan, la promesse d'un nouvel horizon",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T14:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-11-30T11:31:53+00:00"
+    },
+    {
+      "id": "128581",
+      "url": "https://www.paris.fr/evenements/exposition-edo-tokyo-kirari-128581",
+      "title": "Exposition Edo Tokyo Kirari",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T14:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-01T18:03:17+00:00"
+    },
+    {
+      "id": "128740",
+      "url": "https://www.paris.fr/evenements/atelier-d-ideation-3-budget-participatif-mairie-du-17e-128740",
+      "title": "Atelier d'idéation 3 - Budget Participatif - Mairie du 17e",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T10:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-03T13:56:20+00:00"
+    },
+    {
+      "id": "128750",
+      "url": "https://www.paris.fr/evenements/urbex-graffiti-immersion-en-raffinerie-128750",
+      "title": "Urbex & Graffiti : Immersion en raffinerie",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T12:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-03T13:09:35+00:00"
+    },
+    {
+      "id": "128801",
+      "url": "https://www.paris.fr/evenements/ateliers-numeriques-jeunesse-128801",
+      "title": "Ateliers numériques jeunesse",
+      "audience": "Public enfants. A partir de 6 ans.",
+      "starts": [
+        "2027-01-23T11:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-12-05T16:27:34+00:00"
+    },
+    {
+      "id": "128852",
+      "url": "https://www.paris.fr/evenements/photo-graphismes-exposition-du-club-les-marechaux-128852",
+      "title": "Photo-graphismes : exposition du Club Les Maréchaux",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T13:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": null,
+      "signLanguage": true,
+      "updatedAt": "2026-12-04T16:33:34+00:00"
+    },
+    {
+      "id": "128866",
+      "url": "https://www.paris.fr/evenements/le-samedi-des-enfants-128866",
+      "title": "Le samedi des enfants",
+      "audience": "Public tout-petits et enfants.",
+      "starts": [
+        "2027-01-23T10:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": true,
+      "signLanguage": null,
+      "updatedAt": "2026-12-05T10:24:54+00:00"
+    },
+    {
+      "id": "128874",
+      "url": "https://www.paris.fr/evenements/l-heure-du-conte-pour-les-0-3-ans-128874",
+      "title": "L'heure du conte pour les 0-3 ans",
+      "audience": "Public tout-petits. A partir de -1 ans. Jusqu'à 3 ans.",
+      "starts": [
+        "2027-01-23T10:15:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": null,
+      "signLanguage": true,
+      "updatedAt": "2026-12-10T15:33:09+00:00"
+    },
+    {
+      "id": "128875",
+      "url": "https://www.paris.fr/evenements/l-heure-du-conte-pour-les-4-7-ans-128875",
+      "title": "L'heure du conte pour les 4-7 ans",
+      "audience": "Tout public. A partir de 4 ans. Jusqu'à 7 ans.",
+      "starts": [
+        "2027-01-23T11:15:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": true,
+      "blind": null,
+      "signLanguage": true,
+      "updatedAt": "2026-12-10T15:34:01+00:00"
+    },
+    {
+      "id": "128889",
+      "url": "https://www.paris.fr/evenements/la-celebre-brasserie-le-select-a-montparnasse-invite-l-artiste-yumiko-seki-en-janvier-te-yumiko-seki-128889",
+      "title": "La célèbre brasserie \"Le Select\" à Montparnasse invite l'artiste Yumiko Seji en janvier.",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T07:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": true,
+      "blind": null,
+      "signLanguage": true,
+      "updatedAt": "2026-12-07T11:43:50+00:00"
+    },
+    {
+      "id": "128899",
+      "url": "https://www.paris.fr/evenements/elian-chrebor-encres-et-peintures-au-jass-club-128899",
+      "title": "Elian Chrebor : encres et peintures au Jass Club",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T19:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-07T12:35:35+00:00"
+    },
+    {
+      "id": "128983",
+      "url": "https://www.paris.fr/evenements/exposition-souvenirs-d-ete-d-agnes-decourchelle-128983",
+      "title": "Exposition « Souvenirs d'été » d'Agnès Decourchelle",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T10:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-08T16:44:35+00:00"
+    },
+    {
+      "id": "129216",
+      "url": "https://www.paris.fr/evenements/soigneur-d-un-jour-a-la-ferme-de-paris-129216",
+      "title": "Soigneur d'un jour à la Ferme de Paris",
+      "audience": "Tout public. A partir de 2 ans.",
+      "starts": [
+        "2027-01-23T10:30:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-10T16:18:59+00:00"
+    },
+    {
+      "id": "129275",
+      "url": "https://www.paris.fr/evenements/nuits-de-la-lecture-2027-atelier-d-ecriture-jeunesse-129275",
+      "title": "NUITS de la LECTURE 2027 : Atelier d'écriture jeunesse",
+      "audience": "Public enfants et jeunes. A partir de 5 ans.",
+      "starts": [
+        "2027-01-23T15:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": true,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-09T16:42:30+00:00"
+    },
+    {
+      "id": "129314",
+      "url": "https://www.paris.fr/evenements/la-pepite-rencontre-avec-mathieu-simonet-129314",
+      "title": "La Pépite • Rencontre avec Mathieu Simonet",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T19:05:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-10T14:17:25+00:00"
+    },
+    {
+      "id": "129315",
+      "url": "https://www.paris.fr/evenements/50-ans-50-jeunes-50-textes-129315",
+      "title": "50 ans / 50 jeunes / 50 textes",
+      "audience": "Tout public.",
+      "starts": [
+        "2027-01-23T20:00:00+02:00"
+      ],
+      "slotCount": 1,
+      "offsetConflict": true,
+      "multipleAllAges": false,
+      "pmr": null,
+      "deaf": null,
+      "blind": null,
+      "signLanguage": null,
+      "updatedAt": "2026-12-10T14:16:52+00:00"
+    }
+  ]
+}

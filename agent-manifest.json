@@ -5,10 +5,11 @@
       "name": "accessslot_paris",
       "front_man": "visit_planner",
       "hocon": "./accessslot_paris.network.json",
-      "description": "Prepare a private review of one public event.",
+      "description": "Inspect a citywide Paris listing by event ID or prepare a private library review.",
       "sample_queries": [
         "Check the sessions for event 127757.",
-        "Does event 127396 list sign language support?"
+        "Does event 127396 list sign language support?",
+        "Inspect public listing 127757 for audience and time inconsistencies."
       ]
     }
   ],
@@ -62,7 +63,8 @@
     "module": "./agent/site-actions.js",
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
-      "prepare_review"
+      "prepare_review",
+      "inspect_listing"
     ]
   }
 }
