@@ -1,6 +1,7 @@
 import { CATALOG as data, DEFAULTS, evaluate, calendar, verifyEvent } from './engine/schedule.js';
 const $=s=>document.querySelector(s), sheet=$('#sheet'), sessions=data.sessions;
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let modalSlot=null;
 let zh=false,p={...DEFAULTS}, plan=null, audit=null, controller, restoreFocus;
 const status=new Map(), t=(en,cn)=>zh?cn:en, label=s=>zh?s.titleZh:s.title, age=s=>s.minAge+(s.maxAge===null?'+':'–'+s.maxAge);
 const link=(url,txt)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(txt)} ↗</a>`;
@@ -89,12 +90,19 @@ function alternatives(){
   <button data-detail="${best.s.id}">${t('See current constraint','查看当前限制')}</button></details>`;
 }
 function decision(){
+  const failed=sessions.find(s=>status.has(s.eventId)&&!status.get(s.eventId).ok);
+  if(failed&&!plan){
+    const issue=status.get(failed.eventId);
+    return `<div class="verdict none"><h3>${t('City check needs attention','市政资料待复核')} · ${failed.venue}</h3><p>${esc(issue.message)}</p>
+    <p class="fine">${t('Saving is paused for this listing. Other libraries can still be reviewed in Details.','此活动暂停保存。其他图书馆仍可通过详情核对。')}</p>
+    <button data-detail="${failed.id}">${t('Review & retry','查看并重试')}</button></div>`;
+  }
   if(plan){
     const s=lookup(plan.id), valid=outcome(s).eligible;
     return `<div class="verdict ${valid?'':'none'}"><h3>${valid?t('In your plan','已加入行程'):t('Your saved session needs review','已保存的场次需要复核')} · ${s.start}–${s.end}</h3><p>${label(s)} · ${s.venue}</p>
     <p>${valid?book(s)+' · '+t('No booking made','尚未预约'):esc(why(s))}</p>
-    <p class="fine">${t('Checked with Paris Data','巴黎市数据核查于')} ${clock(plan.checkedAt)} · ${plan.ref}</p>
-    <div class="tools" style="margin-top:10px">${valid?`<button id="export" class="primary">${t('Export calendar','导出日历')}</button>`:''}<button id="undo">${t('Undo','撤销')}</button>${link(s.sourceUrl,t('Reservation info','预约说明'))}</div></div>`;
+    <p class="fine">${t('Checked with Paris Data at save','保存时已核实市政记录')} ${clock(plan.checkedAt)} · ${plan.ref}</p>
+    <div class="tools" style="margin-top:10px">${valid?`<button id="export" class="primary">${t('Export calendar','导出日历')}</button>`:''}${!valid?`<button data-detail="${s.id}">${t('Review again','重新核查')}</button>`:''}<button id="undo">${t('Undo','撤销')}</button>${link(s.sourceUrl,t('Reservation info','预约说明'))}</div></div>`;
   }
   const fit=sessions.filter(s=>outcome(s).eligible),best=fit[0];
   return best?`<div class="verdict spread"><div><h3>${best.start} ${t('fits','符合条件')} · ${label(best)}</h3>
@@ -118,8 +126,8 @@ function update(){
 render();
 
 function modal(title,html){
-  sheet.innerHTML=`<div class="spread"><h2 id="modalTitle">${esc(title)}</h2><button id="close" class="text" aria-label="${t('Close','关闭')}">✕</button></div>${html}`;
-  if(!sheet.open){restoreFocus=document.activeElement;sheet.showModal();}
+  sheet.innerHTML=`<div class="spread"><h2 id="modalTitle">${esc(title)}</h2><button type="button" id="close" class="text" aria-label="${t('Close','关闭')}">✕</button></div>${html}`;
+  if(!sheet.open){restoreFocus=document.activeElement;sheet.showModal();}else $('#close')?.focus({preventScroll:true});
   sheet.scrollTop=0;
 }
 async function showTrace(){
@@ -137,16 +145,22 @@ async function showTrace(){
 }
 let pending;
 function closeModal(){
+  const interrupted=Boolean(controller);
   if(pending) pending(false);
   pending=null;
   controller?.abort(); controller=null;
   sheet.close();sheet.replaceChildren();
-  if(restoreFocus?.isConnected)restoreFocus.focus();
-  else if(restoreFocus?.id)document.getElementById(restoreFocus.id)?.focus();
-  else if(restoreFocus?.dataset.detail)document.querySelector('article button[data-detail="'+restoreFocus.dataset.detail+'"]')?.focus();
+  if(interrupted){
+    audit='<span class="no">'+t('Cancelled. No change was saved.','已取消，没有保存改动。')+'</span>';update();
+  }
+  const fallback=modalSlot||restoreFocus?.dataset.detail||plan?.id;
+  const old=restoreFocus?.isConnected?restoreFocus:document.getElementById(restoreFocus?.id);
+  const same=fallback?document.querySelector('article button[data-detail="'+fallback+'"]'):null;
+  (old||same||$('#undo')||$('#peer'))?.focus({preventScroll:true});modalSlot=null;
 }
 sheet.addEventListener('cancel',e=>{e.preventDefault();closeModal()});
 function details(s){
+  modalSlot=s.id;
   const r=outcome(s), prior=status.get(s.eventId);
   const fields=[[t('Age range','年龄范围'),(s.childOnly?t('Child ','儿童 '):'')+age(s)],[t('Reduced mobility','行动不便者可进入'),access(s.pmr)],[t('Sign language','手语接待'),access(s.signLanguage)],[t('Hearing support','听障支持'),access(s.deaf)],[t('Visual support','视障支持'),access(s.blind)]];
   modal(label(s),`<p><strong>${t('23 Jan 2027','2027 年 1 月 23 日')} · ${s.start}–${s.end} CET</strong><br>${s.venue}<br>${s.address}</p>
@@ -182,7 +196,7 @@ async function download(){
   const result=await verifyEvent(s.eventId,{signal:op.signal});
   if(op.signal.aborted||ref!==plan?.ref)return;
   controller=null;status.set(s.eventId,result);
-  if(!outcome(s).eligible){update();details(s);return}
+  if(!outcome(s).eligible){update();details(s);$('#live').focus();return}
   const href=URL.createObjectURL(new Blob([calendar(s)],{type:'text/calendar;charset=utf-8'}));
   const a=document.createElement('a');a.href=href;a.download='Paris-'+s.id+'.ics';a.click();
   setTimeout(()=>URL.revokeObjectURL(href),8000);closeModal();
@@ -266,6 +280,7 @@ document.addEventListener('click',e=>{
     case 'start':{
       if(!$('#key').value.trim()){ $('#key').setCustomValidity(t('Use your provider key or choose Direct check.','请填写密钥或直接核查。'));$('#key').reportValidity();$('#key').setCustomValidity('');return}
       const settings={router:$('#router').value,model:$('#model').value,apiKey:$('#key').value};
+      if(!settings.router.trim()||!settings.model.trim()){const el=$(settings.router.trim()?'#model':'#router');el.setCustomValidity(t('Required for a model run.','请填写此项。'));el.reportValidity();el.setCustomValidity('');return}
       const id=$('#event').value;$('#key').value='';closeModal();connect(id,settings);break
     }
     case 'allow':case 'deny':{

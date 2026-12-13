@@ -19,3 +19,24 @@ Reviewed as a parent, a partner-site implementer and a visitor without a provide
 | A visitor without an inference key could not inspect a real agent turn | Add the captured local Qwen run, marked as a recording. A separate button performs a new read-only bridge action. |
 
 Browser checks covered 320, 390, 820, 1100, 1280 and 1440 CSS pixels, one-row header height, consent refusal, a real cross-origin read, city verification, plan changes, an exported UTC timestamp and a switch to the Chinese interface. The earlier and later readings reflect one library only. Other branches appear separately.
+
+## Round 2 · V5
+
+An independent browser pass exercised both positive and failing paths. The test intercepted city requests with the locally captured dataset and deliberate faults. This was separate from live checks. It identified 19 focus or cancellation observations across the initial scenarios. The risk was that people could mistake an unavailable check for a schedule conflict or lose their place while recovering.
+
+| Finding | Release behaviour |
+|---|---|
+| Failed saves removed the focused review button | After Escape, focus returns to the relevant session in the results. |
+| Failed exports left keyboard users at the document body | Focus the failure message and restore a surviving action on close. |
+| A cancelled request left the receipt area blank | Explicitly report cancellation without changing the plan. |
+| Unavailable evidence could look like a timing issue | Show the relevant city check first and offer a retry. A saved session keeps its original verification time and blocks export until rechecked. |
+| Blank model or URL fields could silently select defaults | Require an explicit target and a model in the UI before the consent step. |
+
+Repeat run with Chrome Headless Shell 159.0.8154.59 on 13 December 2026 completed 16/16 scenarios with no outstanding observations. The six injected faults were offline, timeout, HTTP 429, event removal, changed description and changed mobility information. Each was tested at save and export. A recovery check did not create a booking or silently save. A separate browser run used the real HTTPS partner and live Paris Data.
+
+Final self-review for the working demonstration, using a 100-point internal checklist per category
+
+- Implementation 95. Scheduling and evidence 30/30, user authority 25/25, interoperation 23/25, deployment resilience 17/20. Limitations include dependence on static hosting and model compatibility.
+- Interaction 94. Clear time and age decisions 29/30, mobile navigation 23/25, error recovery 24/25, language and accessibility 18/20. Some remote and recorded diagnostic messages remain in English, and the workflow has no independent assistive-technology audit.
+
+The public partner checker is a technical preflight. Competition acceptance and the official first-stage result require the organizer's own process.

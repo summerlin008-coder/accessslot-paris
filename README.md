@@ -33,3 +33,9 @@ Open http://127.0.0.1:52186/ and http://127.0.0.1:52187/partner/ . The second po
 ## Limits
 
 Five sessions from four libraries on 23 January 2027. A published accessibility label does not guarantee an accessible route or an interpreter. A positive cross-site check compares two copies of one reviewed snapshot. The separate Paris Data request compares city records before save and export. Changes, missing evidence and request failures block those operations. Closing the tab clears the plan. Downloaded files stay on the device.
+
+## Release evidence
+
+[Desktop](docs/screenshots/evening.png) · [Family decision](docs/screenshots/family.png) · [Mobile](docs/screenshots/mobile.png) · [Release review](docs/CROSS_MODEL_REVIEW.md)
+
+The production configuration uses a second HTTPS origin with the [programme pinned to a reviewed Git commit](https://rawcdn.githack.com/summerlin008-coder/accessslot-paris/0a97921607be8919e13cd7c970b05369e066025d/public/partner/index.html). The content delivery service is third-party infrastructure. The main site checks the data digests and matches the public receipt. If that origin is unavailable, its lookup fails visibly and the locally reviewed catalogue remains clearly labelled. A recorded model turn under **See a recorded run** is available without inference.
